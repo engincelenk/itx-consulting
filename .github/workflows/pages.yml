@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: engincelenk/CoFon
-          ref: phase-6-betrieb
+          ref: main
           path: ext/cofon
       - name: Projekte in die Website kopieren
         run: |
