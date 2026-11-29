@@ -104,14 +104,14 @@ export default function ContactForm({ initialMessage = "", subject, source = "po
       <label className="block"><span className="label">{t.company}</span><input autoComplete="organization" value={f.company} onChange={set("company")} className={field} /></label>
       <label className="block"><span className="label">{t.message} *</span><textarea name="message" required aria-required="true" aria-invalid={!!errs.message} aria-describedby={errs.message ? "err-message" : undefined} rows={6} value={f.message} onChange={set("message")} className={`${field} py-3 leading-relaxed`} />{errs.message && <span id="err-message" className="mt-1 block text-sm text-signal">{errs.message}</span>}</label>
       <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-      <label className="flex min-h-[44px] flex-1 items-start gap-3 py-1 text-sm text-mist">
+      <label className="flex min-h-[44px] items-start gap-3 py-1 text-sm text-mist">
         <input name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errs.consent} checked={f.consent} onChange={set("consent")} className="mt-0.5 h-6 w-6 flex-none accent-[rgb(var(--c-signal))]" />
         <span>{t.consent} *{errs.consent && <span className="block text-signal">{errs.consent}</span>} <a className="text-snow underline decoration-signal" href={`/legal.html?lang=${lang}#privacy`}>{t.privacy}</a></span>
       </label>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      {siteKey ? <div ref={tsBox} className="min-h-[65px]" /> : <div />}
       <EngineButton ready={!!f.message.trim()} sending={state === "sending"} label={t.send} status={state === "sending" ? t.eIgn : f.message.trim() ? t.eReady : t.eOff} />
       </div>
-      {siteKey && <div ref={tsBox} className="min-h-[65px]" />}
       {hint && <p className="text-sm text-signal" role="alert">{hint}</p>}
       {state === "err" && <div role="alert"><p className="text-sm text-signal">{t.err}</p>{detail && <p className="mt-1 break-words font-mono text-[11px] text-mist">{t.tech}: {detail}</p>}</div>}
       {state === "captcha" && <p className="text-sm text-signal" role="alert">{t.captchaFail}</p>}
