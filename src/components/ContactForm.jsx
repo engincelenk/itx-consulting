@@ -108,13 +108,15 @@ export default function ContactForm({ initialMessage = "", subject, source = "po
         <input name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errs.consent} checked={f.consent} onChange={set("consent")} className="mt-0.5 h-6 w-6 flex-none accent-[rgb(var(--c-signal))]" />
         <span>{t.consent} *{errs.consent && <span className="block text-signal">{errs.consent}</span>} <a className="text-snow underline decoration-signal" href={`/legal.html?lang=${lang}#privacy`}>{t.privacy}</a></span>
       </label>
-      {siteKey && <div ref={tsBox} className="min-h-[65px]" />}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      {siteKey ? <div ref={tsBox} className="min-h-[65px]" /> : <div />}
+      <EngineButton ready={!!f.message.trim()} sending={state === "sending"} label={t.send} status={state === "sending" ? t.eIgn : f.message.trim() ? t.eReady : t.eOff} />
+      </div>
       {hint && <p className="text-sm text-signal" role="alert">{hint}</p>}
       {state === "err" && <div role="alert"><p className="text-sm text-signal">{t.err}</p>{detail && <p className="mt-1 break-words font-mono text-[11px] text-mist">{t.tech}: {detail}</p>}</div>}
       {state === "captcha" && <p className="text-sm text-signal" role="alert">{t.captchaFail}</p>}
       {state === "rate" && <p className="text-sm text-signal" role="alert">{t.rate}</p>}
       {state === "activate" && <p className="text-sm text-signal" role="alert">{t.activate}</p>}
-      <EngineButton ready={!!f.message.trim()} sending={state === "sending"} label={t.send} status={state === "sending" ? t.eIgn : f.message.trim() ? t.eReady : t.eOff} />
     </form>
   );
 }
