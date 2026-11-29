@@ -11,7 +11,7 @@ export default function EngineButton({ ready = false, sending = false, label, st
             <defs><path id="engine-arc" d="M 26 66 A 34 34 0 0 0 94 66" /></defs>
             <text x="60" y="52" textAnchor="middle" className="engine-main">START</text>
             <text x="60" y="70" textAnchor="middle" className="engine-main">STOP</text>
-            <text className="engine-arc"><textPath href="#engine-arc" startOffset="50%" textAnchor="middle">ENGIN</textPath></text>
+            <text className="engine-arc"><textPath href="#engine-arc" startOffset="50%" textAnchor="middle">ENGIN(E)</textPath></text>
           </svg>
           <span className="engine-led" />
         </button>

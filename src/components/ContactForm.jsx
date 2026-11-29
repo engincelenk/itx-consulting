@@ -10,14 +10,14 @@ import { useLang } from "../i18n.jsx";
 const endpoints = () => (contactForm.endpoints && contactForm.endpoints.length ? contactForm.endpoints : [`https://formsubmit.co/ajax/${contactForm.alias || [contactForm.user, contactForm.domain].join("@")}`]);
 
 const T = {
-  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Start the Engin (send message)", sending: "Sending…", eOff: "Engin off", eReady: "Ready to start", eIgn: "Ignition…",
+  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Start the Engin(e) (send message)", sending: "Sending…", eOff: "Engin off", eReady: "Ready to start", eIgn: "Ignition…",
     ok: "Engin is running. Thank you, your message has been sent and I will get back to you soon.", confirmSent: "You will receive a confirmation by email.", err: "Sending failed. Please try again later or write via LinkedIn.",
     captcha: "Please wait for the security check to finish.", captchaFail: "The security check failed. Please reload the page and try again, or write via LinkedIn.",
     tech: "Technical note", rate: "Too many messages in a short time. Please try again in a little while or write via LinkedIn.",
     activate: "The contact form is being set up right now. Please try again in a few hours or write via LinkedIn.",
     consent: "I agree that my details are used to answer my request.", privacy: "Privacy", required: "Please fill in the marked fields and confirm the consent.", fName: "Please enter your name.", fEmail: "Please enter a valid email address.", fMessage: "No key, no start: Engin needs a message.", fConsent: "Please confirm the consent.",
     subject: `New message via ${location.hostname}` },
-  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Start the Engin (Nachricht senden)", sending: "Wird gesendet…", eOff: "Engin aus", eReady: "Bereit zum Start", eIgn: "Zündung…",
+  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Start the Engin(e) (Nachricht senden)", sending: "Wird gesendet…", eOff: "Engin aus", eReady: "Bereit zum Start", eIgn: "Zündung…",
     ok: "Engin läuft. Vielen Dank, Ihre Nachricht ist angekommen, ich melde mich zeitnah.", confirmSent: "Sie erhalten eine Bestätigung per E-Mail.", err: "Senden fehlgeschlagen. Bitte später erneut versuchen oder über LinkedIn schreiben.",
     captcha: "Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.", captchaFail: "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte Seite neu laden und erneut versuchen oder über LinkedIn schreiben.",
     tech: "Technischer Hinweis", rate: "Zu viele Nachrichten in kurzer Zeit. Bitte in einer Weile erneut versuchen oder über LinkedIn schreiben.",
