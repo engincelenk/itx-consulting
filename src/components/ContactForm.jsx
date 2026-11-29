@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check } from "lucide-react";
+import EngineButton from "./EngineButton.jsx";
 import { contactForm } from "../data/profile.js";
 import { useLang } from "../i18n.jsx";
 
@@ -9,19 +10,19 @@ import { useLang } from "../i18n.jsx";
 const endpoints = () => (contactForm.endpoints && contactForm.endpoints.length ? contactForm.endpoints : [`https://formsubmit.co/ajax/${contactForm.alias || [contactForm.user, contactForm.domain].join("@")}`]);
 
 const T = {
-  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Send message", sending: "Sending…",
-    ok: "Thank you. Your message has been sent, I will get back to you soon.", confirmSent: "You will receive a confirmation by email.", err: "Sending failed. Please try again later or write via LinkedIn.",
+  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Start the Engin (send message)", sending: "Sending…", eOff: "Engin off", eReady: "Ready to start", eIgn: "Ignition…",
+    ok: "Engin is running. Thank you, your message has been sent and I will get back to you soon.", confirmSent: "You will receive a confirmation by email.", err: "Sending failed. Please try again later or write via LinkedIn.",
     captcha: "Please wait for the security check to finish.", captchaFail: "The security check failed. Please reload the page and try again, or write via LinkedIn.",
     tech: "Technical note", rate: "Too many messages in a short time. Please try again in a little while or write via LinkedIn.",
     activate: "The contact form is being set up right now. Please try again in a few hours or write via LinkedIn.",
-    consent: "I agree that my details are used to answer my request.", privacy: "Privacy", required: "Please fill in the marked fields and confirm the consent.", fName: "Please enter your name.", fEmail: "Please enter a valid email address.", fMessage: "Please enter a message.", fConsent: "Please confirm the consent.",
+    consent: "I agree that my details are used to answer my request.", privacy: "Privacy", required: "Please fill in the marked fields and confirm the consent.", fName: "Please enter your name.", fEmail: "Please enter a valid email address.", fMessage: "No key, no start: Engin needs a message.", fConsent: "Please confirm the consent.",
     subject: `New message via ${location.hostname}` },
-  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Nachricht senden", sending: "Wird gesendet…",
-    ok: "Vielen Dank. Ihre Nachricht ist angekommen, ich melde mich zeitnah.", confirmSent: "Sie erhalten eine Bestätigung per E-Mail.", err: "Senden fehlgeschlagen. Bitte später erneut versuchen oder über LinkedIn schreiben.",
+  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Start the Engin (Nachricht senden)", sending: "Wird gesendet…", eOff: "Engin aus", eReady: "Bereit zum Start", eIgn: "Zündung…",
+    ok: "Engin läuft. Vielen Dank, Ihre Nachricht ist angekommen, ich melde mich zeitnah.", confirmSent: "Sie erhalten eine Bestätigung per E-Mail.", err: "Senden fehlgeschlagen. Bitte später erneut versuchen oder über LinkedIn schreiben.",
     captcha: "Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.", captchaFail: "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte Seite neu laden und erneut versuchen oder über LinkedIn schreiben.",
     tech: "Technischer Hinweis", rate: "Zu viele Nachrichten in kurzer Zeit. Bitte in einer Weile erneut versuchen oder über LinkedIn schreiben.",
     activate: "Das Kontaktformular wird gerade eingerichtet. Bitte in einigen Stunden erneut versuchen oder über LinkedIn schreiben.",
-    consent: "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden.", privacy: "Datenschutz", required: "Bitte die markierten Felder ausfüllen und die Einwilligung bestätigen.", fName: "Bitte Namen angeben.", fEmail: "Bitte eine gültige E-Mail-Adresse angeben.", fMessage: "Bitte eine Nachricht eingeben.", fConsent: "Bitte die Einwilligung bestätigen.",
+    consent: "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden.", privacy: "Datenschutz", required: "Bitte die markierten Felder ausfüllen und die Einwilligung bestätigen.", fName: "Bitte Namen angeben.", fEmail: "Bitte eine gültige E-Mail-Adresse angeben.", fMessage: "Ohne Schlüssel kein Start: Engin braucht eine Nachricht.", fConsent: "Bitte die Einwilligung bestätigen.",
     subject: `Neue Nachricht über ${location.hostname}` }
 };
 
@@ -113,9 +114,7 @@ export default function ContactForm({ initialMessage = "", subject, source = "po
       {state === "captcha" && <p className="text-sm text-signal" role="alert">{t.captchaFail}</p>}
       {state === "rate" && <p className="text-sm text-signal" role="alert">{t.rate}</p>}
       {state === "activate" && <p className="text-sm text-signal" role="alert">{t.activate}</p>}
-      <button type="submit" disabled={state === "sending"} className="btn-primary disabled:opacity-60">
-        {state === "sending" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}{state === "sending" ? t.sending : t.send}
-      </button>
+      <EngineButton ready={!!f.message.trim()} sending={state === "sending"} label={t.send} status={state === "sending" ? t.eIgn : f.message.trim() ? t.eReady : t.eOff} />
     </form>
   );
 }
