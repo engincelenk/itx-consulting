@@ -107,7 +107,6 @@ function Page() {
             <SectionHead no="03" kicker={T.cfgKicker} title={T.cfgTitle} lead={T.cfgLead} />
             <div className="panel max-w-3xl p-5 sm:p-7">
               <ContactForm source="freelance" />
-              <p className="mt-5 text-xs text-mist">{T.note}</p>
             </div>
           </div>
         </section>
