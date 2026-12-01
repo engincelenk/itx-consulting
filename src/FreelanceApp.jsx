@@ -10,7 +10,7 @@ import Footer from "./components/Footer.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import LogoWall from "./components/LogoWall.jsx";
-import { person } from "./data/profile.js";
+import { person, studyStrip } from "./data/profile.js";
 import { site, slogan } from "./site.js";
 import { fl } from "./data/services.js";
 
@@ -89,7 +89,9 @@ function Page() {
             </div>
             <h3 className="label mt-12">{T.expTitle}</h3>
             <div className="mt-4">
-<LogoWall />
+<LogoWall cols="lg:grid-cols-7" />
+            <h3 className="label mt-10">{T.studyTitle}</h3>
+            <div className="mt-4"><LogoWall ids={studyStrip} cols="lg:grid-cols-7" /></div>
             </div>
           </div>
         </section>

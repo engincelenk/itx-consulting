@@ -2,11 +2,11 @@ import { motion, useReducedMotion } from "motion/react";
 import Logo from "./Logo.jsx";
 import { logoStrip, logos } from "../data/profile.js";
 /* All logos visible at once. They pop in one after another and lift on hover. */
-export default function LogoWall() {
+export default function LogoWall({ ids = logoStrip, cols = "lg:grid-cols-10" }) {
   const reduce = useReducedMotion();
   return (
-    <ul className="mt-4 grid grid-cols-5 gap-2 sm:gap-3 lg:grid-cols-10">
-      {logoStrip.map((id, i) => (
+    <ul className={`mt-4 grid grid-cols-5 gap-2 sm:gap-3 ${cols}`}>
+      {ids.map((id, i) => (
         <motion.li key={id} initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }}
           transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.8, 0.2, 1] }} whileHover={reduce ? undefined : { y: -4, scale: 1.06 }}>
           {(() => {
