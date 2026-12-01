@@ -43,7 +43,9 @@ export const logos = {
   reutlingen: { src: "/logos/hs-reutlingen.png", name: "Reutlingen University", url: "https://www.reutlingen-university.de" },
   heilbronn: { src: "/logos/hs-heilbronn.png", name: "Heilbronn University", url: "https://www.hs-heilbronn.de" }
 };
-export const logoStrip = ["bosch", "daimler", "trumpf", "protics", "tss", "apsolut", "enbw", "reutlingen", "heilbronn", "akzonobel"];
+export const logoStrip = ["bosch", "daimler", "trumpf", "protics", "tss", "apsolut", "enbw"];
+/* Where I trained and studied: apprenticeship, B.Sc., M.Sc. */
+export const studyStrip = ["heilbronn", "reutlingen", "akzonobel"];
 
 /* Career path, oldest first. */
 export const career = [

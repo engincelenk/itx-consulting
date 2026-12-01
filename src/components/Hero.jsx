@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Download } from "lucide-react";
 import NetworkCanvas from "./NetworkCanvas.jsx";
 import LogoWall from "./LogoWall.jsx";
+import { studyStrip } from "../data/profile.js";
 import { hero, person, cv as rawCv, domains } from "../data/profile.js";
 import { useLang } from "../i18n.jsx";
 
@@ -68,7 +69,9 @@ export default function Hero({ guest }) {
         </div>
         <motion.div {...rise(5)} className="mt-16 md:mt-20">
           <p className="label">{t("workedAt")}</p>
-          <LogoWall />
+          <LogoWall cols="lg:grid-cols-7" />
+          <p className="label mt-8">{t("studiedAt")}</p>
+          <LogoWall ids={studyStrip} cols="lg:grid-cols-7" />
         </motion.div>
       </div>
     </section>

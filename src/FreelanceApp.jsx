@@ -10,7 +10,7 @@ import Footer from "./components/Footer.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import LogoWall from "./components/LogoWall.jsx";
-import { person } from "./data/profile.js";
+import { person, studyStrip } from "./data/profile.js";
 import { site, slogan } from "./site.js";
 import { industries, fl } from "./data/services.js";
 
@@ -90,7 +90,9 @@ function Page() {
             <h3 className="label mt-12">{T.expTitle}</h3>
             <div className="mt-4">
             <p className="text-base leading-relaxed text-snow/90 sm:text-lg">{L(industries).map((i, n) => <span key={i}>{n > 0 && <span className="mx-2 text-signal" aria-hidden="true">·</span>}<span className="inline-block max-w-full">{i}</span></span>)}</p>
-<div className="mt-6"><LogoWall /></div>
+<div className="mt-6"><LogoWall cols="lg:grid-cols-7" /></div>
+            <h3 className="label mt-10">{T.studyTitle}</h3>
+            <div className="mt-4"><LogoWall ids={studyStrip} cols="lg:grid-cols-7" /></div>
             </div>
           </div>
         </section>
