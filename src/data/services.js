@@ -66,7 +66,8 @@ export const aiVertical = { icon: "Sparkles", title: { en: "AI", de: "KI" },
 
 export const industries = [
   { en: "Automotive", de: "Automotive" }, { en: "Mechanical engineering", de: "Maschinenbau" }, { en: "Logistics", de: "Logistik" },
-  { en: "E-commerce & customer experience", de: "E-Commerce & Customer Experience" }, { en: "Industrial IoT", de: "Industrial IoT" }
+  { en: "E-commerce & CX", de: "E-Commerce & CX" }, { en: "Industrial IoT", de: "Industrial IoT" },
+  { en: "Application migration", de: "Anwendungsmigration" }, { en: "Cyber security", de: "Cyber Security" }
 ];
 
 
