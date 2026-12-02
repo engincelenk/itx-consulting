@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "itx-orchestrator-kunde-a",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Eigene Domain pro Kunde, z. B. api.kunde-a.example.com (Platzhalter, erst nach Domain-Setup aktivieren):
+  // "routes": [{ "pattern": "api.kunde-a.example.com", "custom_domain": true }],
+  "vars": {
+    "CUSTOMER_ID": "kunde-a",
+    "CF_ACCOUNT_ID": "DEINE_CLOUDFLARE_ACCOUNT_ID",
+    "AI_GATEWAY_ID": "agents-gateway",
+    "PRICE_IN_EUR_PER_MTOK": "3",
+    "PRICE_OUT_EUR_PER_MTOK": "15"
+  },
+  // Gemeinsame Datenbank, alle Zeilen tragen customer_id. Fuer harte Trennung: eigene D1 pro Kunde
+  // (hier eine andere database_id eintragen).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agents-platform-db",
+      "database_id": "DEINE_D1_DATABASE_ID",
+      "migrations_dir": "../../db/migrations"
+    }
+  ],
+  // Gemeinsamer Bucket, Objekte liegen unter customers/<kunden-id>/...
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "agents-platform-files", "jurisdiction": "eu" }],
+  "services": [
+    { "binding": "RESEARCH", "service": "itx-agent-research", "entrypoint": "ResearchAgent" },
+    { "binding": "CHECKER", "service": "itx-agent-checker", "entrypoint": "CheckerAgent" }
+  ],
+  "workflows": [
+    {
+      "name": "kunde-a-pipeline",
+      "binding": "PIPELINE",
+      "jurisdiction": "eu",
+      "class_name": "KundeAPipeline"
+    }
+  ]
+  // Secrets: wrangler secret put AI_GATEWAY_TOKEN / ANTHROPIC_API_KEY (je Worker, nur wenn nicht im Gateway hinterlegt)
+}

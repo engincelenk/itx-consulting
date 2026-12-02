@@ -1,0 +1,24 @@
+{
+  "name": "agents-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Starter-Monorepo: gehostete KI-Agenten pro Kunde auf Cloudflare Workers",
+  "workspaces": ["packages/*", "workers/*"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:wrangler": "node scripts/check-wrangler.mjs",
+    "dev:kunde-a": "wrangler dev -c workers/orchestrator-kunde-a/wrangler.jsonc -c workers/agent-research/wrangler.jsonc -c workers/agent-checker/wrangler.jsonc",
+    "dev:kunde-b": "wrangler dev -c workers/orchestrator-kunde-b/wrangler.jsonc -c workers/agent-research/wrangler.jsonc -c workers/agent-checker/wrangler.jsonc",
+    "deploy:agents": "wrangler deploy -c workers/agent-research/wrangler.jsonc && wrangler deploy -c workers/agent-checker/wrangler.jsonc",
+    "deploy:kunde-a": "wrangler deploy -c workers/orchestrator-kunde-a/wrangler.jsonc",
+    "deploy:kunde-b": "wrangler deploy -c workers/orchestrator-kunde-b/wrangler.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply agents-platform-db --local -c workers/orchestrator-kunde-a/wrangler.jsonc",
+    "db:migrate:remote": "wrangler d1 migrations apply agents-platform-db --remote -c workers/orchestrator-kunde-a/wrangler.jsonc",
+    "newkey": "node scripts/new-api-key.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}
