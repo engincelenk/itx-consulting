@@ -76,7 +76,7 @@ export const fl = {
     cta: "Arrange a non-binding intro call",
     mapKicker: "Service portfolio", mapTitle: "Built to withstand audits.", mapLead: "We build, steer and secure IT in mid-sized companies so that it withstands an audit. We know both sides: building it and auditing it.", mapHint: "Select a pillar or AI.",
     aiAcross: "across all three pillars", inArea: "in",
-    expKicker: "Experience from", expTitle: "Where I have delivered", studyTitle: "Where I have studied",
+    expKicker: "Experience from", expTitle: "Where I have delivered",
     cfgKicker: "Contact", cfgTitle: "Let's talk.", cfgLead: "Tell me briefly what it is about. I will get back to you personally.", subject: n => `Project request: ${n}`,
   },
   de: {
@@ -85,7 +85,7 @@ export const fl = {
     cta: "Unverbindliches Erstgespräch vereinbaren",
     mapKicker: "Leistungsportfolio", mapTitle: "Prüfungsfest aufgebaut.", mapLead: "Wir bauen, steuern und sichern IT im Mittelstand so auf, dass sie einer Prüfung standhält. Wir kennen beide Seiten: den Aufbau und die Prüfung.", mapHint: "Säule oder KI auswählen.",
     aiAcross: "quer über alle drei Säulen", inArea: "in",
-    expKicker: "Erfahrung aus", expTitle: "Wo ich bereits geliefert habe", studyTitle: "Wo ich studiert habe",
+    expKicker: "Erfahrung aus", expTitle: "Wo ich bereits geliefert habe",
     cfgKicker: "Kontakt", cfgTitle: "Sprechen wir.", cfgLead: "Schreiben Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen.", subject: n => `Projektanfrage: ${n}`,
   }
 };
