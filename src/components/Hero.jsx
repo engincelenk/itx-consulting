@@ -68,7 +68,7 @@ export default function Hero({ guest }) {
         </div>
         <motion.div {...rise(5)} className="mt-16 md:mt-20">
           <p className="label">{t("workedAt")}</p>
-          <LogoWall />
+          <LogoWall cols="lg:grid-cols-8" />
         </motion.div>
       </div>
     </section>

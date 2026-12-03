@@ -13,7 +13,7 @@ import ScrollProgress from "./components/ScrollProgress.jsx";
 import LogoWall from "./components/LogoWall.jsx";
 import { person } from "./data/profile.js";
 import { site, slogan } from "./site.js";
-import { industries, fl } from "./data/services.js";
+import { fl } from "./data/services.js";
 
 function Page() {
   const { lang, L } = useLang();
@@ -96,8 +96,7 @@ function Page() {
             </div>
             <h3 className="label mt-12">{T.expTitle}</h3>
             <div className="mt-4">
-            <p className="text-base leading-relaxed text-snow/90 sm:text-lg">{L(industries).map((i, n) => <span key={i}>{n > 0 && <span className="mx-2 text-signal" aria-hidden="true">·</span>}<span className="inline-block max-w-full">{i}</span></span>)}</p>
-<div className="mt-6"><LogoWall flat /></div>
+<LogoWall flat cols="lg:grid-cols-8" />
             </div>
           </div>
         </section>
@@ -107,7 +106,6 @@ function Page() {
             <SectionHead no="03" kicker={T.cfgKicker} title={T.cfgTitle} lead={T.cfgLead} />
             <div className="panel max-w-3xl p-5 sm:p-7">
               <ContactForm source="freelance" />
-              <p className="mt-5 text-xs text-mist">{T.note}</p>
             </div>
           </div>
         </section>

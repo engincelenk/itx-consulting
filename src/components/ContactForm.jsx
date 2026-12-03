@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check } from "lucide-react";
+import EngineButton from "./EngineButton.jsx";
 import { contactForm } from "../data/profile.js";
 import { useLang } from "../i18n.jsx";
 
@@ -9,19 +10,21 @@ import { useLang } from "../i18n.jsx";
 const endpoints = () => (contactForm.endpoints && contactForm.endpoints.length ? contactForm.endpoints : [`https://formsubmit.co/ajax/${contactForm.alias || [contactForm.user, contactForm.domain].join("@")}`]);
 
 const T = {
-  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Send message", sending: "Sending…",
-    ok: "Thank you. Your message has been sent, I will get back to you soon.", confirmSent: "You will receive a confirmation by email.", err: "Sending failed. Please try again later or write via LinkedIn.",
+  en: { name: "Name", email: "Your email", company: "Company (optional)", message: "Message", send: "Start the Engin(e) (send message)", sending: "Sending…", eOff: "Engin off", eReady: "Ready to start", eIgn: "Ignition…",
+    ok: "Engin is running. Thank you, your message has been sent and I will get back to you soon.", confirmSent: "You will receive a confirmation by email.", err: "Sending failed. Please try again later or write via LinkedIn.",
+    slow: "The security check is taking longer than usual.", retry: "Try again", slowTip: "Tip: disable ad or script blockers and VPN for this page, or write via LinkedIn.",
     captcha: "Please wait for the security check to finish.", captchaFail: "The security check failed. Please reload the page and try again, or write via LinkedIn.",
     tech: "Technical note", rate: "Too many messages in a short time. Please try again in a little while or write via LinkedIn.",
     activate: "The contact form is being set up right now. Please try again in a few hours or write via LinkedIn.",
-    consent: "I agree that my details are used to answer my request.", privacy: "Privacy", required: "Please fill in the marked fields and confirm the consent.", fName: "Please enter your name.", fEmail: "Please enter a valid email address.", fMessage: "Please enter a message.", fConsent: "Please confirm the consent.",
+    consent: "I agree that my details are used to answer my request.", privacy: "Privacy", required: "Please fill in the marked fields and confirm the consent.", fName: "Please enter your name.", fEmail: "Please enter a valid email address.", fMessage: "No key, no start: Engin needs a message.", fConsent: "Please confirm the consent.",
     subject: `New message via ${location.hostname}` },
-  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Nachricht senden", sending: "Wird gesendet…",
-    ok: "Vielen Dank. Ihre Nachricht ist angekommen, ich melde mich zeitnah.", confirmSent: "Sie erhalten eine Bestätigung per E-Mail.", err: "Senden fehlgeschlagen. Bitte später erneut versuchen oder über LinkedIn schreiben.",
+  de: { name: "Name", email: "Ihre E-Mail", company: "Unternehmen (optional)", message: "Nachricht", send: "Start the Engin(e) (Nachricht senden)", sending: "Wird gesendet…", eOff: "Engin aus", eReady: "Bereit zum Start", eIgn: "Zündung…",
+    ok: "Engin läuft. Vielen Dank, Ihre Nachricht ist angekommen, ich melde mich zeitnah.", confirmSent: "Sie erhalten eine Bestätigung per E-Mail.", err: "Senden fehlgeschlagen. Bitte später erneut versuchen oder über LinkedIn schreiben.",
+    slow: "Die Sicherheitsprüfung dauert länger als üblich.", retry: "Erneut versuchen", slowTip: "Tipp: Werbe- oder Skript-Blocker und VPN für diese Seite ausschalten, oder über LinkedIn schreiben.",
     captcha: "Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.", captchaFail: "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte Seite neu laden und erneut versuchen oder über LinkedIn schreiben.",
     tech: "Technischer Hinweis", rate: "Zu viele Nachrichten in kurzer Zeit. Bitte in einer Weile erneut versuchen oder über LinkedIn schreiben.",
     activate: "Das Kontaktformular wird gerade eingerichtet. Bitte in einigen Stunden erneut versuchen oder über LinkedIn schreiben.",
-    consent: "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden.", privacy: "Datenschutz", required: "Bitte die markierten Felder ausfüllen und die Einwilligung bestätigen.", fName: "Bitte Namen angeben.", fEmail: "Bitte eine gültige E-Mail-Adresse angeben.", fMessage: "Bitte eine Nachricht eingeben.", fConsent: "Bitte die Einwilligung bestätigen.",
+    consent: "Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden.", privacy: "Datenschutz", required: "Bitte die markierten Felder ausfüllen und die Einwilligung bestätigen.", fName: "Bitte Namen angeben.", fEmail: "Bitte eine gültige E-Mail-Adresse angeben.", fMessage: "Ohne Schlüssel kein Start: Engin braucht eine Nachricht.", fConsent: "Bitte die Einwilligung bestätigen.",
     subject: `Neue Nachricht über ${location.hostname}` }
 };
 
@@ -43,18 +46,23 @@ export default function ContactForm({ initialMessage = "", subject, source = "po
   const [hint, setHint] = useState("");
   const [detail, setDetail] = useState("");
   const [errs, setErrs] = useState({});
+  const [tsKey, setTsKey] = useState(0);
+  const [tsSlow, setTsSlow] = useState(false);   // Sicherheitsprüfung hängt (kein Token nach 12 s oder Fehler)
   const dirty = useRef(false);   // Nachricht von Hand geändert: Vorschlag aus dem Konfigurator überschreibt sie nicht mehr
   const okRef = useRef(null), formRef = useRef(null), tsBox = useRef(null), tsId = useRef(null), tsToken = useRef("");
   const siteKey = contactForm.turnstileSiteKey || "";
   useEffect(() => {
     if (!siteKey || state === "ok" || !tsBox.current) return;
     let gone = false;
+    setTsSlow(false);
+    const slowTimer = setTimeout(() => { if (!tsToken.current) setTsSlow(true); }, 12000);
     loadTurnstile().then(ts => {
       if (gone || !tsBox.current) return;
-      tsId.current = ts.render(tsBox.current, { sitekey: siteKey, language: lang, theme: "auto", callback: tk => { tsToken.current = tk; }, "expired-callback": () => { tsToken.current = ""; }, "error-callback": () => { tsToken.current = ""; } });
-    }).catch(() => {});
-    return () => { gone = true; try { if (tsId.current != null) window.turnstile?.remove(tsId.current); } catch (e) {} tsId.current = null; tsToken.current = ""; };
-  }, [siteKey, state === "ok", lang]);
+      tsId.current = ts.render(tsBox.current, { sitekey: siteKey, language: lang, theme: "auto", callback: tk => { tsToken.current = tk; setTsSlow(false); }, "expired-callback": () => { tsToken.current = ""; }, "error-callback": () => { tsToken.current = ""; setTsSlow(true); } });
+    }).catch(() => { if (!gone) setTsSlow(true); });
+    return () => { gone = true; clearTimeout(slowTimer); try { if (tsId.current != null) window.turnstile?.remove(tsId.current); } catch (e) {} tsId.current = null; tsToken.current = ""; };
+  }, [siteKey, state === "ok", lang, tsKey]);
+  const retryTs = () => { tsToken.current = ""; setTsSlow(false); try { if (tsId.current != null) { window.turnstile?.reset(tsId.current); setTimeout(() => { if (!tsToken.current) setTsSlow(true); }, 12000); } else setTsKey(k => k + 1); } catch (e) { setTsKey(k => k + 1); } };
   useEffect(() => { if (!dirty.current) setF(x => ({ ...x, message: initialMessage })); }, [initialMessage]);
   useEffect(() => { if (state === "ok") okRef.current?.focus(); }, [state]);
   const set = k => e => { if (k === "message") dirty.current = true; setF(x => ({ ...x, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value })); setErrs(x => ({ ...x, [k]: undefined })); };
@@ -107,15 +115,16 @@ export default function ContactForm({ initialMessage = "", subject, source = "po
         <input name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errs.consent} checked={f.consent} onChange={set("consent")} className="mt-0.5 h-6 w-6 flex-none accent-[rgb(var(--c-signal))]" />
         <span>{t.consent} *{errs.consent && <span className="block text-signal">{errs.consent}</span>} <a className="text-snow underline decoration-signal" href={`/legal.html?lang=${lang}#privacy`}>{t.privacy}</a></span>
       </label>
-      {siteKey && <div ref={tsBox} className="min-h-[65px]" />}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      {siteKey ? <div ref={tsBox} className="min-h-[65px]" /> : <div />}
+      <EngineButton ready={!!f.message.trim()} sending={state === "sending"} label={t.send} status={state === "sending" ? t.eIgn : f.message.trim() ? t.eReady : t.eOff} />
+      </div>
+      {siteKey && tsSlow && <div role="status" className="text-sm text-mist"><p>{t.slow} <button type="button" onClick={retryTs} className="text-snow underline decoration-signal">{t.retry}</button></p><p className="mt-1">{t.slowTip}</p></div>}
       {hint && <p className="text-sm text-signal" role="alert">{hint}</p>}
       {state === "err" && <div role="alert"><p className="text-sm text-signal">{t.err}</p>{detail && <p className="mt-1 break-words font-mono text-[11px] text-mist">{t.tech}: {detail}</p>}</div>}
       {state === "captcha" && <p className="text-sm text-signal" role="alert">{t.captchaFail}</p>}
       {state === "rate" && <p className="text-sm text-signal" role="alert">{t.rate}</p>}
       {state === "activate" && <p className="text-sm text-signal" role="alert">{t.activate}</p>}
-      <button type="submit" disabled={state === "sending"} className="btn-primary disabled:opacity-60">
-        {state === "sending" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}{state === "sending" ? t.sending : t.send}
-      </button>
     </form>
   );
 }

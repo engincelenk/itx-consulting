@@ -67,3 +67,27 @@ main > .section { overflow-x: clip; isolation: isolate; }
 html[data-brand="itx"] { scroll-padding-top: 40px; }
 /* Kein Trennstrich zwischen Hero und Leistungen */
 html[data-brand="itx"] main > #services::after { content: none; }
+
+/* Start-Stop-Knopf ("Start the Engin") im Kontaktformular */
+.engine-bezel { width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 22%, #fff4cf 0%, #e9c46a 22%, #c0912f 50%, #8a6114 78%, #5c3f0a 100%);
+  box-shadow: 0 14px 28px rgba(0,0,0,.45), 0 3px 6px rgba(0,0,0,.35), inset 0 2px 2px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.45); }
+.engine-btn { position: relative; width: 112px; height: 112px; border-radius: 50%; cursor: pointer; padding: 0;
+  background: radial-gradient(circle at 50% 30%, #2b2b2b 0%, #111 45%, #000 100%);
+  border: 3px solid #3a2a08;
+  box-shadow: 0 0 0 2px #e2bd63, 0 4px 8px rgba(0,0,0,.6), inset 0 -6px 12px rgba(255,255,255,.05);
+  transition: transform .08s ease, box-shadow .08s ease; overflow: hidden; }
+.engine-btn::before { content: ""; position: absolute; left: 18%; right: 18%; top: 6%; height: 30%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0)); pointer-events: none; }
+.engine-btn:active:not(:disabled) { transform: translateY(2px) scale(.97);
+  box-shadow: 0 0 0 2px #c79f45, 0 1px 3px rgba(0,0,0,.7), inset 0 6px 12px rgba(0,0,0,.8); }
+.engine-btn:focus-visible { outline: 2px solid #e9c46a; outline-offset: 22px; }
+.engine-btn:disabled { cursor: progress; }
+.engine-svg { width: 100%; height: 100%; }
+.engine-main { fill: #f2f2f2; font: 600 15px/1 "Geist Variable", system-ui, sans-serif; letter-spacing: .5px; }
+.engine-arc { fill: #d9b45a; font: 600 10px/1 "Geist Variable", system-ui, sans-serif; letter-spacing: 1.5px; }
+.engine-led { position: absolute; left: 50%; top: 21px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px;
+  background: #3a3a3a; transition: background .3s, box-shadow .3s; }
+.engine-ready .engine-led { background: #5dcaa5; box-shadow: 0 0 6px #5dcaa5; }
+.engine-ign .engine-led { animation: engine-blink .25s infinite alternate; }
+@keyframes engine-blink { from { background: #3a3a3a; box-shadow: none; } to { background: #ef9f27; box-shadow: 0 0 8px #ef9f27; } }

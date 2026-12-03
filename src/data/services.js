@@ -64,10 +64,6 @@ export const aiVertical = { icon: "Sparkles", title: { en: "AI", de: "KI" },
   claim: { en: "Introducing AI that withstands an audit.", de: "KI einführen, die einer Prüfung standhält." },
   message: { en: "Many teams already use AI, often without overview, rules and evidence. We help use AI where it pays off, build it securely and steer it traceably. Vendor-neutral and with an auditor's eye.", de: "Viele Teams nutzen KI schon, oft ohne Überblick, Regeln und Nachweise. Wir helfen, KI dort einzusetzen, wo sie sich lohnt, sicher aufzubauen und nachvollziehbar zu steuern. Herstellerneutral und mit Prüferblick." } };
 
-export const industries = [
-  { en: "Automotive", de: "Automotive" }, { en: "Mechanical engineering", de: "Maschinenbau" }, { en: "Logistics", de: "Logistik" },
-  { en: "E-commerce & customer experience", de: "E-Commerce & Customer Experience" }, { en: "Industrial IoT", de: "Industrial IoT" }
-];
 
 
 import { site } from "../site.js";
@@ -82,7 +78,6 @@ export const fl = {
     aiAcross: "across all three pillars", inArea: "in",
     expKicker: "Experience from", expTitle: "Where I have delivered",
     cfgKicker: "Contact", cfgTitle: "Let's talk.", cfgLead: "Tell me briefly what it is about. I will get back to you personally.", subject: n => `Project request: ${n}`,
-    note: "Details and prices after the intro call. No newsletter, no tracking."
   },
   de: {
     title: brand, desc: "ITx Consulting: IT-Architektur, Cyber Security und IT Management mit KI als Vertikale. ISO 27001, NIS2, KI-Governance, Projektsteuerung für den Mittelstand.",
@@ -92,6 +87,5 @@ export const fl = {
     aiAcross: "quer über alle drei Säulen", inArea: "in",
     expKicker: "Erfahrung aus", expTitle: "Wo ich bereits geliefert habe",
     cfgKicker: "Kontakt", cfgTitle: "Sprechen wir.", cfgLead: "Schreiben Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen.", subject: n => `Projektanfrage: ${n}`,
-    note: "Details und Preise nach dem Erstgespräch. Kein Newsletter, kein Tracking."
   }
 };

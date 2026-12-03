@@ -41,12 +41,19 @@ jobs:
         with:
           repository: engincelenk/oq
           path: ext/oq
+      - uses: actions/checkout@v4
+        with:
+          repository: engincelenk/CoFon
+          ref: main
+          path: ext/cofon
       - name: Projekte in die Website kopieren
         run: |
           mkdir -p dist/gr dist/jms dist/oq
           cp -r ext/gr/docs/. dist/gr/
           cp -r ext/jms/index.html ext/jms/jms-assets dist/jms/
           cp ext/oq/index.html dist/oq/
+          mkdir -p dist/cofon
+          cp ext/cofon/web/demo/index.html ext/cofon/web/demo/bundle.json dist/cofon/
           rm -f dist/gr/CNAME
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
