@@ -1,0 +1,119 @@
+{
+  "$comment": "Beschreibung der Plattform-Bausteine. Technische Daten (Worker-Namen, Service Bindings, Kunden-IDs, Workflows, D1/R2) kommen automatisch aus workers/*/wrangler.jsonc. Hier stehen nur die Texte. Schluessel = Worker-Name aus wrangler.jsonc. Nach Aenderungen: npm run registry",
+  "customers": {
+    "kunde-a": {
+      "name": "Kunde A (Beispiel)"
+    },
+    "kunde-b": {
+      "name": "Kunde B (Beispiel)"
+    }
+  },
+  "workers": {
+    "itx-orchestrator-kunde-a": {
+      "kind": "orchestrator",
+      "title": "Orchestrator Kunde A",
+      "role": "Nimmt Aufträge von Kunde A per HTTPS entgegen, startet den Workflow Recherche → Prüfung und liefert Status, Ergebnis und Verbrauch zurück.",
+      "promptSummary": "Enthält selbst keinen Prompt. Die Prompts der Agenten kommen aus der Kundenkonfiguration (Tabelle customers, Felder researchPrompt/checkerPrompt) oder aus den Standard-Prompts der Agenten.",
+      "tools": [
+        {
+          "name": "POST /run",
+          "description": "Startet einen Lauf zu einem Thema (Antwort 202 mit runId)."
+        },
+        {
+          "name": "GET /run/<id>",
+          "description": "Status und Ergebnis eines Laufs."
+        },
+        {
+          "name": "GET /usage",
+          "description": "Verbrauch und Kosten im laufenden Monat."
+        },
+        {
+          "name": "GET /health",
+          "description": "Lebenszeichen ohne Anmeldung."
+        }
+      ],
+      "notes": "Zugriff nur mit API-Key des Kunden (Authorization: Bearer). Bricht Läufe mit 402 ab, wenn das Monatsbudget erschöpft ist."
+    },
+    "itx-orchestrator-kunde-b": {
+      "kind": "orchestrator",
+      "title": "Orchestrator Kunde B",
+      "role": "Wie Kunde A, aber mit eigener Konfiguration, eigenem Workflow und eigener Domain für Kunde B.",
+      "promptSummary": "Enthält selbst keinen Prompt. Kundeneigene Prompts stehen in der Konfiguration von Kunde B.",
+      "tools": [
+        {
+          "name": "POST /run",
+          "description": "Startet einen Lauf zu einem Thema."
+        },
+        {
+          "name": "GET /run/<id>",
+          "description": "Status und Ergebnis eines Laufs."
+        },
+        {
+          "name": "GET /usage",
+          "description": "Verbrauch und Kosten im laufenden Monat."
+        },
+        {
+          "name": "GET /health",
+          "description": "Lebenszeichen ohne Anmeldung."
+        }
+      ],
+      "notes": "Ein API-Key gilt nur für den Worker seines Kunden."
+    },
+    "itx-agent-research": {
+      "kind": "agent",
+      "title": "Recherche-Agent",
+      "role": "Gemeinsamer Agent für alle Kunden: recherchiert zu einem Thema und überarbeitet die Fassung, wenn der Prüfer Rückmeldung gibt.",
+      "promptSummary": "Sorgfältiger Recherche-Assistent: antwortet strukturiert und knapp in der Kundensprache, kennzeichnet Unsicherheiten und erfindet keine Quellen. Kundenspezifischer Prompt möglich.",
+      "tools": [],
+      "notes": "Kein Tool-Einsatz: ein Prompt, ein Claude-Aufruf (max. 1500 Ausgabe-Tokens). Nur per Service Binding erreichbar, keine öffentliche Adresse."
+    },
+    "itx-agent-checker": {
+      "kind": "agent",
+      "title": "Prüf-Agent",
+      "role": "Gemeinsamer Agent für alle Kunden: bewertet eine Fassung auf Richtigkeit und Vollständigkeit und gibt Freigabe oder Feedback zurück.",
+      "promptSummary": "Strenger Prüfer: prüft auf Richtigkeit, Vollständigkeit und erfundene Angaben und antwortet nur mit JSON (approved, feedback). Unlesbare Antworten gelten als nicht freigegeben.",
+      "tools": [],
+      "notes": "Kein Tool-Einsatz (max. 500 Ausgabe-Tokens). Nur per Service Binding erreichbar."
+    },
+    "itx-dashboard-api": {
+      "kind": "base",
+      "title": "Status-API",
+      "role": "Basis-Worker für die Struktur-Seite: liest Verbrauch, Budget und Läufe je Kunde aus dem Kostenzähler (D1) und gibt sie an die Seite /multiagent aus.",
+      "promptSummary": "Kein Prompt, kein Modellaufruf.",
+      "tools": [
+        {
+          "name": "GET /status",
+          "description": "Kosten, Budget, Läufe (30 Tage) und Kosten je Agent pro Kunde. Nur lesend, ohne Eingaben und Ergebnisse."
+        }
+      ],
+      "notes": "Zugriff nur mit Token (DASHBOARD_TOKEN) und nur von der Website-Domain (CORS)."
+    }
+  },
+  "infrastructure": {
+    "ai-gateway": {
+      "title": "Cloudflare AI Gateway",
+      "description": "Zentrale Stelle für alle LLM-Aufrufe: Protokoll, Rate Limits, Caching und Filter nach Kunde (cf-aig-metadata)."
+    },
+    "claude": {
+      "title": "Claude (Anthropic)",
+      "description": "Das Sprachmodell hinter den Agenten. Das Modell steht in der Kundenkonfiguration."
+    }
+  },
+  "externalCalls": [
+    {
+      "from": "itx-agent-research",
+      "to": "ai-gateway",
+      "label": "HTTPS"
+    },
+    {
+      "from": "itx-agent-checker",
+      "to": "ai-gateway",
+      "label": "HTTPS"
+    },
+    {
+      "from": "ai-gateway",
+      "to": "claude",
+      "label": "API"
+    }
+  ]
+}

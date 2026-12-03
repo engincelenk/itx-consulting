@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Multi-Agent-Plattform – Struktur</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--muted:#5b6472;--line:#d6dbe3;--accent:#2457d6;--agent:#0f7b6c;--orch:#2457d6;--infra:#8a5a00;--cust:#6b3fa0;--ok:#1a7f37;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181c22;--ink:#e8ebf0;--muted:#9aa4b2;--line:#2e3540;--accent:#7aa2ff;--agent:#4fd1b8;--orch:#7aa2ff;--infra:#e0b04a;--cust:#c39bff;--ok:#4ac26b;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 10px}h3{font-size:1rem;margin:16px 0 4px}
+p.lead{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.diagram{overflow-x:auto}
+svg{display:block;min-width:900px;width:100%;height:auto}
+.node rect{fill:var(--card);stroke-width:2}.node text{fill:var(--ink);font-size:13px}.node .sub{fill:var(--muted);font-size:11px}
+.node{cursor:pointer}.node:focus{outline:none}.node:focus rect,.node.sel rect{stroke-width:4}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.6}.edge.rpc{stroke:var(--accent);stroke-width:2.2}
+.elabel{fill:var(--muted);font-size:10px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.colhead{fill:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid;margin-right:5px;vertical-align:-1px}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}dt{color:var(--muted)}dd{margin:0}
+ul{margin:4px 0;padding-left:20px}code{font:.9em ui-monospace,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:6px;color:var(--muted)}
+.warn{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+form.status{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+input{flex:1 1 220px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button{padding:8px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 8px}.bar b{display:block;height:100%;background:var(--ok)}.bar b.hi{background:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid var(--line)}
+small.muted,.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Multi-Agent-Plattform – Struktur</h1>
+<p class="lead">Wer ruft wen auf, und was macht welcher Worker? Das Diagramm wird aus den <code>wrangler.jsonc</code>-Dateien der Worker erzeugt (Service Bindings). Neue Worker erscheinen nach dem nächsten Build automatisch. Klick auf einen Baustein zeigt die Details.</p>
+
+<div class="card diagram"><svg id="dia" role="img" aria-label="Diagramm der Worker und ihrer Aufrufe"></svg>
+<div class="legend">
+<span><i style="border-color:var(--cust)"></i>Kunde</span><span><i style="border-color:var(--orch)"></i>Orchestrator (1 pro Kunde)</span><span><i style="border-color:var(--agent)"></i>Gemeinsamer Agent</span><span><i style="border-color:var(--infra)"></i>Infrastruktur / extern</span><span>Blaue Linie = Service Binding (Worker ruft Worker)</span>
+</div></div>
+
+<h2>Details</h2>
+<div class="card" id="detail"><p class="muted">Bitte oben einen Baustein anklicken.</p></div>
+
+<h2>Laufstatus und Kosten pro Kunde (optional, live)</h2>
+<p class="lead">Diese statische Seite kennt nur die Struktur. Laufstatus und Kosten kommen aus dem Kostenzähler (D1) über den Status-Worker <code>itx-dashboard-api</code>. Adresse und Token werden nur in diesem Browser-Tab gehalten.</p>
+<div class="card">
+<form class="status" id="sform">
+<input id="surl" type="url" placeholder="https://… Adresse des Status-Workers" aria-label="Adresse des Status-Workers" autocomplete="off">
+<input id="stoken" type="password" placeholder="Token" aria-label="Token" autocomplete="off">
+<button>Laden</button></form>
+<div id="smsg" class="muted" role="status">Noch nicht geladen.</div>
+<div class="grid" id="scust"></div>
+</div>
+
+<p class="muted" style="margin-top:32px"><small id="foot"></small></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+function h(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);for(const k of kids)e.append(k);return e}
+function s(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!=null)e.textContent=text;return e}
+const COLORS={customer:"--cust",orchestrator:"--orch",agent:"--agent",base:"--agent",infra:"--infra"};
+let REG,NODES=new Map();
+
+function layout(reg){
+  const nodes=[];
+  // Spalten: 0 Kunden, 1 Orchestratoren, 2 Agenten/Basis, 3.. Infrastruktur nach Tiefe
+  for(const c of reg.customers)nodes.push({id:"cust:"+c.id,col:0,kind:"customer",title:c.name,sub:"Kunde "+c.id,ref:c});
+  for(const w of reg.workers)nodes.push({id:w.id,col:w.kind==="orchestrator"?1:2,kind:w.kind,title:w.title,sub:w.id,ref:w});
+  const depth=new Map(reg.workers.map(w=>[w.id,2]));
+  const infraIds=new Set(reg.infrastructure.map(i=>i.id));
+  for(let i=0;i<5;i++)for(const e of reg.externalCalls){
+    const d=(depth.get(e.from)??2)+1;if(infraIds.has(e.to)&&d>(depth.get(e.to)??0))depth.set(e.to,d)}
+  for(const i of reg.infrastructure)nodes.push({id:i.id,col:depth.get(i.id)??3,kind:"infra",title:i.title,sub:"extern",ref:i});
+  const cols=Math.max(...nodes.map(n=>n.col))+1,W=176,H=54,GX=130,GY=26,top=34;
+  const byCol=[...Array(cols)].map((_,c)=>nodes.filter(n=>n.col===c));
+  const maxRows=Math.max(...byCol.map(a=>a.length));
+  byCol.forEach(a=>a.forEach((n,i)=>{n.x=16+n.col*(W+GX);n.w=W;n.h=H;
+    n.y=top+(maxRows-a.length)*(H+GY)/2+i*(H+GY)}));
+  return{nodes,width:16+cols*(W+GX)-GX+16,height:top+maxRows*(H+GY)+4,cols}}
+
+function edges(reg,nodes){
+  const m=new Map(nodes.map(n=>[n.id,n])),out=[];
+  for(const c of reg.customers)if(c.orchestrator)out.push({a:m.get("cust:"+c.id),b:m.get(c.orchestrator),label:"HTTPS, API-Key",rpc:false});
+  for(const w of reg.workers)for(const c of w.calls){const b=m.get(c.target);if(b)out.push({a:m.get(w.id),b,label:c.binding,rpc:true})}
+  for(const e of reg.externalCalls)out.push({a:m.get(e.from),b:m.get(e.to),label:e.label||"",rpc:false});
+  return out.filter(e=>e.a&&e.b)}
+
+function draw(reg){
+  const L=layout(reg),svg=$("dia");NODES=new Map(L.nodes.map(n=>[n.id,n]));
+  svg.setAttribute("viewBox",`0 0 ${L.width} ${L.height}`);svg.replaceChildren();
+  const heads=["Kunden","Orchestratoren","Agenten","Infrastruktur","Infrastruktur"];
+  for(let c=0;c<L.cols;c++)svg.append(s("text",{x:16+c*306,y:16,class:"colhead"},c<=2?heads[c]:"Extern"));
+  svg.append(s("defs",{}));
+  const defs=svg.firstChild.nextSibling||svg.lastChild;
+  for(const[id,cls]of[["ar","edge"],["arp","edge rpc"]]){
+    const mk=s("marker",{id,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});
+    mk.append(s("path",{d:"M0 0L10 5L0 10z",fill:id==="arp"?"var(--accent)":"var(--muted)"}));defs.append(mk)}
+  // Kanten: gleiche Spalte-Spruenge laufen als Kurve; mehrere Kanten am gleichen Knoten werden gefaechert
+  const E=edges(reg,L.nodes),outCnt=new Map(),inCnt=new Map();
+  E.forEach(e=>{e.oi=outCnt.get(e.a.id)||0;outCnt.set(e.a.id,e.oi+1);e.ii=inCnt.get(e.b.id)||0;inCnt.set(e.b.id,e.ii+1)});
+  for(const e of E){
+    const no=outCnt.get(e.a.id),ni=inCnt.get(e.b.id);
+    const x1=e.a.x+e.a.w,y1=e.a.y+e.a.h*(e.oi+1)/(no+1),x2=e.b.x,y2=e.b.y+e.b.h*(e.ii+1)/(ni+1);
+    const mx=(x1+x2)/2;
+    svg.append(s("path",{d:`M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2-2} ${y2}`,class:"edge"+(e.rpc?" rpc":""),"marker-end":`url(#${e.rpc?"arp":"ar"})`}));
+    const t=s("text",{x:mx,y:(y1+y2)/2-5,class:"elabel","text-anchor":"middle"},e.label);svg.append(t)}
+  for(const n of L.nodes){
+    const g=s("g",{class:"node",tabindex:0,role:"button","aria-label":n.title+", "+n.sub,"data-id":n.id});
+    g.append(s("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:10,stroke:`var(${COLORS[n.kind]||"--muted"})`}));
+    g.append(s("text",{x:n.x+10,y:n.y+22},clip(n.title,24)));g.append(s("text",{x:n.x+10,y:n.y+40,class:"sub"},clip(n.sub,28)));
+    const pick=()=>select(n.id);g.addEventListener("click",pick);g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});
+    svg.append(g)}}
+const clip=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+
+function list(items,fmt){return items.length?h("ul",{},...items.map(i=>h("li",{},fmt(i)))):null}
+function row(dl,k,v){if(v==null||(Array.isArray(v)&&!v.length))return;dl.append(h("dt",{},k),h("dd",{},v))}
+function select(id){
+  document.querySelectorAll(".node").forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
+  const n=NODES.get(id),d=$("detail");d.replaceChildren();if(!n)return;
+  d.append(h("h3",{},n.title));
+  if(n.kind==="customer"){
+    const c=n.ref,dl=h("dl");d.append(dl);
+    row(dl,"Kunden-ID",c.id);row(dl,"Eigener Worker",c.orchestrator);
+    row(dl,"Mandantentrennung","Alle Datenbankzeilen tragen customer_id, Dateien liegen unter customers/"+c.id+"/, der API-Key gilt nur für diesen Kunden.");return}
+  if(n.kind==="infra"){d.append(h("p",{},n.ref.description));return}
+  const w=n.ref,dl=h("dl");
+  d.append(h("p",{},h("span",{class:"tag"},{orchestrator:"Orchestrator",agent:"Gemeinsamer Agent",base:"Basis-Worker"}[w.kind]||w.kind),h("span",{class:"tag"},w.public?"öffentlich erreichbar":"nur per Service Binding")));
+  if(!w.described)d.append(h("p",{class:"warn"},"Noch nicht beschrieben: Eintrag in agents-platform/registry/platform.json ergänzen."));
+  d.append(dl);
+  row(dl,"Rolle",w.role);row(dl,"Prompt",w.promptSummary);
+  row(dl,"Worker-Name",w.id);row(dl,"Kunde",w.customerId);
+  row(dl,"Ruft auf",list(w.calls,c=>`${c.binding} → ${c.target}${c.entrypoint?" ("+c.entrypoint+")":""}`));
+  const callers=REG.workers.filter(x=>x.calls.some(c=>c.target===w.id));
+  row(dl,"Wird aufgerufen von",callers.length?list(callers,x=>x.title):(w.kind==="orchestrator"?"Kunde über HTTPS":null));
+  row(dl,"Skills / Tools",w.tools.length?list(w.tools,t=>t.name+": "+t.description):(w.described?"Keine Tools: ein Prompt, ein Modellaufruf.":null));
+  row(dl,"RPC-Methoden",w.rpcMethods.length?w.rpcMethods.map(m=>m+"()").join(", "):null);
+  row(dl,"Workflow",list(w.workflows,x=>`${x.name} (${x.className})`));
+  row(dl,"Speicher",list(w.storage,x=>`${x.type} ${x.name}`));
+  row(dl,"Hinweise",w.notes)}
+
+// ---- Laufstatus / Kosten (optional) ----
+const eur=m=>(m/1e6).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+const KEY="itx-multiagent-status";
+function load(){try{const v=JSON.parse(sessionStorage.getItem(KEY)||"{}");$("surl").value=v.url||"";$("stoken").value=v.token||""}catch{}}
+$("sform").addEventListener("submit",async ev=>{
+  ev.preventDefault();const url=$("surl").value.trim(),token=$("stoken").value;
+  const msg=$("smsg");
+  if(!/^https:\/\//.test(url)){msg.textContent="Bitte eine https-Adresse eintragen.";return}
+  try{sessionStorage.setItem(KEY,JSON.stringify({url,token}))}catch{}
+  msg.textContent="Lade …";
+  try{
+    const r=await fetch(url.replace(/\/$/,"")+"/status",{headers:{authorization:"Bearer "+token}});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    renderStatus(await r.json());msg.textContent="Stand: "+new Date().toLocaleString("de-DE")+" (Monat "+"laufend)"
+  }catch(e){msg.textContent="Fehler beim Laden: "+e.message}});
+function renderStatus(data){
+  const box=$("scust");box.replaceChildren();
+  for(const c of data.customers){
+    const pct=c.budgetMicroEur?Math.min(100,c.spentMicroEur/c.budgetMicroEur*100):0;
+    const card=h("div",{class:"card"},h("h3",{},(REG.customers.find(x=>x.id===c.id)||{}).name||c.id));
+    card.append(h("div",{},eur(c.spentMicroEur)+" von "+eur(c.budgetMicroEur)+" Monatsbudget"));
+    const b=h("div",{class:"bar"});b.append(h("b",{class:pct>=90?"hi":"",style:"width:"+pct.toFixed(0)+"%"}));card.append(b);
+    card.append(h("div",{},"Läufe (30 Tage): "+(Object.entries(c.runs30d).map(([k,v])=>v+"× "+k).join(", ")||"keine")));
+    card.append(h("div",{class:"muted"},"Letzter Lauf: "+(c.lastRunAt?c.lastRunAt+" ("+c.lastRunStatus+")":"–")));
+    if(c.perAgent.length){const t=h("table",{},h("tr",{},h("th",{},"Agent"),h("th",{},"Aufrufe"),h("th",{},"Kosten")));
+      c.perAgent.forEach(a=>t.append(h("tr",{},h("td",{},a.agent),h("td",{},String(a.calls)),h("td",{},eur(a.costMicroEur)))));card.append(t)}
+    box.append(card)}}
+
+fetch("registry.json",{cache:"no-cache"}).then(r=>r.json()).then(reg=>{REG=reg;draw(reg);
+  $("foot").textContent=`${reg.workers.length} Worker, ${reg.customers.length} Kunden · erzeugt aus ${reg.generatedFrom}`;
+  const first=reg.workers[0];if(first)select(first.id)}).catch(e=>{$("dia").replaceWith(h("p",{class:"warn"},"registry.json konnte nicht geladen werden: "+e.message))});
+load();
+</script>
+</body>
+</html>

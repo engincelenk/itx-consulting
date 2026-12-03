@@ -1,0 +1,20 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "itx-dashboard-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // Nur diese Website darf die Daten im Browser abrufen (CORS)
+    "ALLOWED_ORIGIN": "https://www.itx-consulting.de"
+  },
+  // Gleiche Datenbank wie die Orchestratoren; der Worker liest nur (SELECT).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agents-platform-db",
+      "database_id": "DEINE_D1_DATABASE_ID"
+    }
+  ]
+  // Secret (nicht hier!): wrangler secret put DASHBOARD_TOKEN -c workers/dashboard-api/wrangler.jsonc
+}
