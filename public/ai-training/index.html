@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#101827">
-<title>Lernpfad KI-Engineering</title>
-<meta name="description" content="Lernpfad durch drei KI-Lernprojekte: Router, RAG und Agents, mit Übungen, Tagesplan und Einbau in ImmoFuchs.">
+<title>AI Training: Wissensassistent und Lernpfad</title>
+<meta name="description" content="AI Training von ITx Consulting: Use Case Wissensassistent auf Firmendokumenten mit Google Drive als Ablage, dazu der Lernpfad Router, RAG und Agents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -168,6 +168,31 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tt{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(169,180,194,.4);background:transparent;color:#A9B4C2}
 .tt:hover{border-color:#C9AA6E;color:#C9AA6E}
 .tt svg{width:16px;height:16px}
+/* Use Case + Drive-Plan */
+.pill{display:inline-block;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
+.pill.warn{border-color:var(--warn);color:var(--warn);background:var(--warnf)}
+.cols{display:grid;gap:14px;margin-top:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cols.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cols .card h3{margin:0 0 8px;font-size:17px}
+.cols ul,.plain{margin:6px 0 0;padding-left:18px;font-size:15px}
+.cols li{margin:4px 0}
+.lane{margin-top:22px}
+.lane h3{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--mute);font-family:'Geist Mono Variable',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.steps li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--ca);font-weight:700;font-size:18px}}
+.steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.45}
+.steps li b{display:block;font-size:15.5px;margin-bottom:3px}
+.steps li small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.steps li.cust{border-color:var(--nav)}
+.steps li.itx{border-color:var(--ca)}
+.steps li .who{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:6px}
+@media(max-width:899px){.steps li:not(:last-child)::after{content:"↓";position:absolute;left:14px;bottom:-17px;color:var(--ca);font-weight:700}}
+.qa{border-left:4px solid var(--ca);background:var(--ci);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+.qa .q{font-weight:600}
+.qa .a{margin-top:6px}
+.qa .src{display:block;margin-top:6px;font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:12.5px;color:var(--mute)}
+.ph{margin-top:14px}
+.ph .card b.n{font-family:'Geist Mono Variable',ui-monospace,monospace;color:var(--ca);font-size:13px;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -176,9 +201,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="bar-top"><a href="/">ITx Consulting</a><button type="button" class="tt" id="themeBtn" aria-label="Helles Design" aria-pressed="false"></button></div>
     <div class="top">
       <div>
-        <div class="label">AI Training · Lernpfad</div>
-        <h1>Lernpfad KI-Engineering</h1>
-        <p>Drei kleine Projekte, eine Linie: erst Kosten steuern, dann mit eigenen Dokumenten antworten, dann selbst handeln lassen. Am Ende steht der Einbau in ImmoFuchs. Jede Station hat Erklärung, Code aus den Repos, Befehle und Übungen.</p>
+        <div class="label">AI Training · ITx Consulting</div>
+        <h1>AI Training mit Praxisbeispiel</h1>
+        <p>Ein Wissensassistent, der im Mittelstand aus den eigenen Dokumenten antwortet, mit Quelle und ohne Raten. Die Dokumente liegen in einem Google-Drive-Ordner des Kunden. Darunter der Lernpfad mit den drei Bausteinen Router, RAG und Agents, jeweils mit Code, Befehlen und Übungen.</p>
       </div>
       <div class="total"><b id="totPct">0 %</b><span id="totTxt">0 von 0 Aufgaben erledigt</span></div>
     </div>
@@ -187,6 +212,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </header>
 
 <nav aria-label="Abschnitte"><div class="wrap">
+  <a href="#usecase"><i style="background:var(--ca)"></i>Use Case</a>
+  <a href="#drive"><i style="background:var(--nav)"></i>Google Drive</a>
   <a href="#router"><i style="background:var(--nav)"></i>Router</a>
   <a href="#rag"><i style="background:var(--rag)"></i>RAG</a>
   <a href="#agents"><i style="background:var(--ok)"></i>Agents</a>
@@ -195,6 +222,133 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div></nav>
 
 <main>
+<!-- ═════════ USE CASE ═════════ -->
+<section class="band sec" id="usecase"><div class="wrap">
+  <div class="head"><div class="dot" style="background:var(--ca);color:var(--on-ca)">A</div>
+    <div><h2>Use Case: Wissensassistent für den Mittelstand</h2>
+    <div class="kick">Typisches Szenario, keine Kundenreferenz · Kern ist RAG (Station 2), Kosten steuert der Router (Station 1)</div></div></div>
+  <p class="lead">Ein Maschinenbauer, ein Anlagenservice, ein Handwerksbetrieb: Das Wissen steckt in Handbüchern, Angebotsvorlagen, Wartungsverträgen und Verfahrensanweisungen, verteilt auf Ordner und auf die Köpfe weniger Leute. Neue Kolleginnen und Kollegen fragen dieselben fünf Experten, und die Experten suchen in denselben Ordnern.</p>
+  <p class="small"><span class="pill">Beispiel-Szenario</span><span class="pill">Alle Fragen und Dokumente unten sind ausgedacht</span></p>
+
+  <div class="two" style="margin-top:20px">
+    <div>
+      <h3 style="margin-top:0">Was der Assistent tut</h3>
+      <p>Wer fragt, bekommt eine kurze Antwort <b>mit Fundstelle</b>. Steht nichts in den Dokumenten, sagt der Assistent das ehrlich. Er erfindet nichts und bearbeitet nichts: Er liest nur.</p>
+      <div class="qa"><div class="q">„Welche Wartungsintervalle gelten für Baureihe X laut Servicevertrag?“</div>
+        <div class="a">Laut Servicevertrag-Muster, Abschnitt 4.2, ist die Hauptwartung jährlich fällig. Zwischenprüfungen sind dort nicht vorgesehen.</div>
+        <span class="src">Quelle: Servicevertrag-Muster.pdf · Abschnitt 4.2 · geändert am 12.10.</span></div>
+      <div class="qa"><div class="q">„Dürfen wir Kunden eine verlängerte Garantie anbieten?“</div>
+        <div class="a">Dazu steht nichts in den Dokumenten. Bitte beim Vertrieb nachfragen.</div>
+        <span class="src">Keine Fundstelle · Anfrage wird für das Testset vorgemerkt</span></div>
+      <p class="small">Die zweite Antwort ist gewollt. Sie ist das, was ein Assistent im Betrieb von einem Chat-Bot unterscheidet, der gut klingt und falsch liegt.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Nutzen für den Betrieb</h3>
+      <ul class="plain">
+        <li><b>Einarbeitung:</b> Neue Mitarbeitende finden Antworten selbst und mit Beleg, statt Experten zu unterbrechen.</li>
+        <li><b>Weniger Suchzeit:</b> Eine Frage statt fünf Ordner. Die Fundstelle führt direkt in das Drive-Dokument.</li>
+        <li><b>Wissen bleibt im Haus:</b> Was in Dokumenten steht, ist nicht mehr an einzelne Personen gebunden.</li>
+        <li><b>Kontrollierte Kosten:</b> Einfache Fragen laufen über ein kleines Modell, ein Monatsbudget bremst die Rechnung (siehe <a href="#router">Router</a>).</li>
+        <li><b>Messbar statt Bauchgefühl:</b> Ein Testset aus echten Fragen des Kunden zeigt vor dem Start und nach jeder Änderung, wie gut die Antworten sind (siehe <a href="#rag">RAG</a>).</li>
+      </ul>
+      <p class="small">Zahlen wie „Minuten gespart pro Woche“ nennen wir erst nach dem Pilot, aus den Messwerten des Kunden. Vorher wären sie geraten.</p>
+    </div>
+  </div>
+
+  <h3>Wie das Training abläuft</h3>
+  <div class="cols c2 ph">
+    <div class="card"><b class="n">PHASE 1 · HALBER TAG</b><h3>Grundlagen und Spielregeln</h3>
+      <ul><li>Wie ein Sprachmodell antwortet und warum es raten kann</li><li>Was RAG ändert: erst suchen, dann antworten, mit Quelle</li><li>Datenschutz in der Praxis: was in den Ordner darf und was nicht</li></ul></div>
+    <div class="card"><b class="n">PHASE 2 · ETWA 1 WOCHE</b><h3>Dokumente und Testfragen sammeln</h3>
+      <ul><li>Gemeinsam 20 bis 30 echte Fragen aus dem Alltag sammeln</li><li>Passende Dokumente auswählen und im Drive-Ordner ablegen</li><li>Von Hand festhalten, wo die richtige Antwort steht</li></ul></div>
+    <div class="card"><b class="n">PHASE 3 · PILOT</b><h3>Kleiner Kreis, echte Fragen</h3>
+      <ul><li>Wenige Nutzer, ein Wissensraum (ein Ordner)</li><li>Wöchentlich: unbeantwortete Fragen ansehen, Lücken in den Dokumenten schließen</li><li>Trefferquote am Testset messen und festhalten</li></ul></div>
+    <div class="card"><b class="n">PHASE 4 · BETRIEB</b><h3>Übergabe</h3>
+      <ul><li>Der Kunde pflegt seine Dokumente, wir den Dienst</li><li>Monatsverbrauch und Qualität auf einen Blick</li><li>Optional: weitere Wissensräume, später Agenten (<a href="#agents">Station 3</a>)</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:14px">Technische Grundlage ist die <a href="/multiagent/">Struktur der Agenten-Plattform</a> (Seite „multiagent“) und das Starter-Repo <a href="https://github.com/engincelenk/itx-consulting/tree/main/agents-platform"><code>agents-platform/</code></a>: ein Orchestrator-Worker pro Kunde, eigene API-Schlüssel, Kostenzähler und EU-Datenhaltung. Der Wissensassistent wäre dort ein weiterer Agent.</p>
+</div></section>
+
+<!-- ═════════ GOOGLE DRIVE ═════════ -->
+<section class="band sec" id="drive"><div class="wrap">
+  <div class="head"><div class="dot" style="background:var(--nav);color:var(--bg)">B</div>
+    <div><h2>Google Drive als Datenablage</h2>
+    <div class="kick">Plan und Beschreibung · <b>noch nicht gebaut</b>, es gibt keine Drive-Anbindung im Code</div></div></div>
+  <p class="lead">Die meisten Kunden haben ihre Dokumente schon in Google Drive. Deshalb muss niemand etwas hochladen oder umziehen: Der Kunde legt Dokumente in einen eigenen Ordner und gibt ihn für unseren Dienst frei. Alles andere in seinem Drive bleibt unsichtbar.</p>
+  <p><span class="pill warn">Status: Plan</span><span class="pill">Nur Lesezugriff</span><span class="pill">Nur freigegebene Ordner</span></p>
+
+  <div class="lane">
+    <h3>Einlesen · nachts und bei Änderungen</h3>
+    <ol class="steps">
+      <li class="cust"><span class="who">Beim Kunden</span><b>Drive-Ordner „KI-Wissen“</b>Dokumente als Google Docs, PDF oder Text. Der Kunde entscheidet, was darin liegt.<small>Freigabe: Betrachter</small></li>
+      <li class="cust"><span class="who">Beim Kunden</span><b>Freigabe für den Dienstkonto</b>Der Ordner wird mit einer technischen Adresse geteilt, nur als Betrachter, nur dieser Ordner.<small>Widerruf jederzeit mit einem Klick</small></li>
+      <li class="itx"><span class="who">ITx-Worker</span><b>Sync-Worker liest</b>Drive-API, Lesezugriff. Holt nur neue und geänderte Dateien, erkennt gelöschte.<small>Geplant als eigener Worker, Zeitplan per Cron</small></li>
+      <li class="itx"><span class="who">ITx-Worker</span><b>Schneiden und indexieren</b>Text in Stücke teilen, Fundstelle und Drive-Link merken, Suchindex aktualisieren.<small>Je Kunde getrennt, <code>customer_id</code> an jedem Eintrag</small></li>
+      <li class="itx"><span class="who">ITx · EU</span><b>Ablage</b>Suchindex und Metadaten je Kunde. Kopie des Textes nur, soweit für die Suche nötig.<small>Kunde kann alles löschen lassen</small></li>
+    </ol>
+  </div>
+  <div class="lane">
+    <h3>Fragen · live</h3>
+    <ol class="steps">
+      <li class="cust"><span class="who">Beim Kunden</span><b>Mitarbeiter fragt</b>Per Web-Oberfläche oder API, mit dem Schlüssel des Kunden.</li>
+      <li class="itx"><span class="who">ITx-Worker</span><b>Orchestrator prüft</b>Schlüssel, Budget, Wissensraum. Einfache Fragen gehen an das kleine Modell.</li>
+      <li class="itx"><span class="who">ITx-Worker</span><b>Suche im Index</b>Die passendsten Stellen aus den Dokumenten dieses Kunden.</li>
+      <li class="itx"><span class="who">Über AI Gateway</span><b>Claude formuliert</b>Bekommt nur die gefundenen Stellen, nicht das ganze Drive. Pflicht: Antwort nur aus den Quellen.</li>
+      <li class="cust"><span class="who">Beim Kunden</span><b>Antwort mit Quelle</b>Text plus Link auf das Drive-Dokument. Nutzer sehen nur, was sie dort ohnehin sehen dürfen (siehe Berechtigungen).</li>
+    </ol>
+  </div>
+
+  <h3>Berechtigungen</h3>
+  <div class="cols c2">
+    <div class="card"><h3>Vorgeschlagenes Vorgehen</h3>
+      <ul>
+        <li><b>Dienstkonto statt Nutzerkonto:</b> Der Kunde teilt einen Ordner mit einer technischen Adresse. Kein Zugriff auf Postfach, Kalender oder das übrige Drive.</li>
+        <li><b>Nur Betrachter:</b> Der Dienst kann nichts ändern, verschieben oder löschen. Die Drive-API wird nur mit dem Lese-Scope angesprochen.</li>
+        <li><b>Ein Ordner = ein Wissensraum:</b> Wer den Raum abfragen darf, legt der Kunde fest. Unterordner erben die Freigabe.</li>
+        <li><b>Schlüssel:</b> Der Schlüssel des Dienstkontos liegt als Secret im Worker, nie im Repo. Er wird regelmäßig erneuert.</li>
+        <li><b>Widerruf:</b> Der Kunde entzieht die Freigabe im Drive. Der nächste Sync-Lauf findet nichts mehr, wir löschen die Kopie.</li>
+      </ul></div>
+    <div class="card"><h3>Offene Punkte, ehrlich benannt</h3>
+      <ul>
+        <li><b>Einzelrechte einzelner Dateien:</b> In der ersten Version gilt die Freigabe pro Wissensraum, nicht pro Datei. Wer den Raum abfragen darf, kann Inhalte aller Dateien darin indirekt abrufen. Heikle Dokumente gehören in einen anderen Ordner.</li>
+        <li><b>Gescannte PDFs:</b> Ohne Texterkennung (OCR) nicht durchsuchbar. Nicht Teil der ersten Version.</li>
+        <li><b>Geteilte Ablagen und Firmenrichtlinien:</b> Manche Google-Workspace-Admins erlauben das Teilen mit externen Adressen nicht. Das ist mit dem Kunden vorab zu klären.</li>
+        <li><b>Modell für die Suche:</b> Für die Suche braucht es ein Embedding-Modell. Wo es läuft, entscheidet über den Datenfluss. Das ist vor dem Pilot festzulegen und zu dokumentieren.</li>
+      </ul></div>
+  </div>
+
+  <h3>DSGVO und Auftragsverarbeitung (AVV)</h3>
+  <p class="small">Dies ist eine technische Planungsgrundlage und keine Rechtsberatung. Vor dem Start prüft der Kunde mit seinem Datenschutzbeauftragten.</p>
+  <div class="cols c3">
+    <div class="card"><h3>Rollen und Vertrag</h3>
+      <ul>
+        <li>Kunde ist Verantwortlicher, ITx Consulting Auftragsverarbeiter. Dazu braucht es vor Start einen <b>AVV nach Art. 28 DSGVO</b>.</li>
+        <li>Der AVV nennt Zweck, Datenarten, Dauer, Löschung und die <b>Unterauftragsverarbeiter</b>: voraussichtlich Cloudflare (Hosting) und Anthropic (Sprachmodell). Je nach Wahl des Suchmodells kommt ein weiterer hinzu.</li>
+        <li>Mit Google hat der Kunde bereits seinen eigenen Vertrag. Unser Zugriff erfolgt in seinem Auftrag.</li>
+      </ul></div>
+    <div class="card"><h3>Datenminimierung</h3>
+      <ul>
+        <li>Ordnerregel: <b>keine personenbezogenen Daten</b> von Kunden, Bewerbern oder Mitarbeitenden in den Wissensraum. Im Pilot starten wir mit Handbüchern, Vorlagen und Verfahren.</li>
+        <li>Das Modell sieht pro Frage nur die gefundenen Textstellen.</li>
+        <li>Logs enthalten Kennzahlen (Zeit, Tokens, Kosten) und Dokument-IDs, <b>keine Fragen- und Antworttexte</b>, sofern der Kunde dies nicht ausdrücklich wünscht.</li>
+      </ul></div>
+    <div class="card"><h3>Ort, Löschung, Nachweis</h3>
+      <ul>
+        <li>Datenhaltung in der EU: D1 und R2 mit EU-Jurisdiktion (so im Starter-Repo konfiguriert). Die Modellanfrage geht an einen Anbieter außerhalb der EU. Rechtsgrundlage dafür (z. B. Standardvertragsklauseln) ist im AVV zu klären.</li>
+        <li>Löschkonzept: Datei in Drive gelöscht, dann Kopie und Suchindex beim nächsten Lauf gelöscht. Vertragsende: Löschung des gesamten Wissensraums mit Bestätigung.</li>
+        <li>Technisch-organisatorische Maßnahmen (TOM) als Anlage zum AVV.</li>
+      </ul></div>
+  </div>
+
+  <h3>Nächste Schritte</h3>
+  <ol class="plain">
+    <li>Pilotkunde und Wissensraum festlegen, Ordnerregel und Testfragen mit ihm abstimmen.</li>
+    <li>AVV, Unterauftragsverarbeiter und Embedding-Modell klären und schriftlich festhalten.</li>
+    <li>Sync-Worker <code>agent-drive-sync</code> in <code>agents-platform/</code> bauen: Drive-API nur lesen, Änderungen erkennen, indexieren. Zuerst mit einem Test-Ordner ohne Kundendaten.</li>
+    <li>Testset am Pilot messen, erst danach Nutzer freischalten.</li>
+  </ol>
+</div></section>
+
 <!-- ═════════ ROUTER ═════════ -->
 <section class="band sec" id="router"><div class="wrap">
   <div class="head"><div class="dot" style="background:var(--nav);color:var(--bg)">1</div>
@@ -459,7 +613,7 @@ agent run "Prüfe alle Inserate und schreib mir einen Bericht"</pre>
 </main>
 
 <footer class="band foot"><div class="wrap">
-  <div class="row"><span>Code-Ausschnitte aus den main-Branches von <a href="https://github.com/engincelenk/03-router">03-router</a>, <a href="https://github.com/engincelenk/01-rag">01-rag</a> und <a href="https://github.com/engincelenk/02-agents">02-agents</a>, Stand 3. Dezember 2026. Fortschritt nur in diesem Browser gespeichert.</span>
+  <div class="row"><span>Use Case und Drive-Plan sind Planungsstand, nicht gebaut. Code-Ausschnitte aus den main-Branches von <a href="https://github.com/engincelenk/03-router">03-router</a>, <a href="https://github.com/engincelenk/01-rag">01-rag</a> und <a href="https://github.com/engincelenk/02-agents">02-agents</a>, Stand 3. Dezember 2026. Fortschritt nur in diesem Browser gespeichert.</span>
   <span class="row"><button type="button" id="reset">Fortschritt zurücksetzen</button><button type="button" id="resetYes" hidden>Wirklich löschen</button></span></div>
 </div></footer>
 
