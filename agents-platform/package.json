@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "description": "Starter-Monorepo: gehostete KI-Agenten pro Kunde auf Cloudflare Workers",
-  "workspaces": ["packages/*", "workers/*"],
+  "workspaces": [
+    "packages/*",
+    "workers/*"
+  ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:wrangler": "node scripts/check-wrangler.mjs",
@@ -14,7 +17,10 @@
     "deploy:kunde-b": "wrangler deploy -c workers/orchestrator-kunde-b/wrangler.jsonc",
     "db:migrate:local": "wrangler d1 migrations apply agents-platform-db --local -c workers/orchestrator-kunde-a/wrangler.jsonc",
     "db:migrate:remote": "wrangler d1 migrations apply agents-platform-db --remote -c workers/orchestrator-kunde-a/wrangler.jsonc",
-    "newkey": "node scripts/new-api-key.mjs"
+    "newkey": "node scripts/new-api-key.mjs",
+    "registry": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check",
+    "deploy:dashboard-api": "wrangler deploy -c workers/dashboard-api/wrangler.jsonc"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261129.1",

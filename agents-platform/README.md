@@ -78,6 +78,15 @@ Voraussetzung: Cloudflare-Account mit **Workers Paid** (Workflows, Service Bindi
 
 **Neuen Kunden hinzufügen:** Ordner `workers/orchestrator-kunde-a` kopieren, Namen, `CUSTOMER_ID`, Workflow-Name und Klassenname (`KundeXPipeline` in `src/index.ts` und `class_name`) anpassen, Scripts in der Root-`package.json` ergänzen, Kunde + Key in D1 anlegen.
 
+## Struktur-Seite (itx-consulting.de/multiagent)
+
+Statische Seite `public/multiagent/index.html` (im Website-Ordner, wird mit der Website über GitHub Pages ausgeliefert): Diagramm der Worker und Service Bindings, Detailansicht pro Worker (Rolle, Prompt, Tools, Kunde).
+
+* **Daten:** `public/multiagent/registry.json` wird erzeugt (`npm run registry` hier im Ordner) aus allen `workers/*/wrangler.jsonc` (Bindings, Kunden-ID, Workflows) und `registry/platform.json` (Texte). Neuer Worker: Ordner anlegen, Text in `registry/platform.json` ergänzen, `npm run registry`, JSON einchecken. Ohne Text erscheint er trotzdem, markiert als „nicht beschrieben“. Der Workflow `registry-check.yml` schlägt fehl, wenn die JSON veraltet ist.
+* **Laufstatus und Kosten:** optional über den Worker `workers/dashboard-api` (`GET /status`, nur lesend, Token). Deploy: `npm run deploy:dashboard-api`, `npx wrangler secret put DASHBOARD_TOKEN -c workers/dashboard-api/wrangler.jsonc`, `database_id` eintragen. Adresse und Token trägt man auf der Seite ein (nur im Browser-Tab, nicht gespeichert). Die Seite liefert selbst keine Kundendaten.
+* **Zugriff:** GitHub Pages kann keinen Passwortschutz. Die Seite ist öffentlich lesbar, trägt `noindex`, enthält aber nur Struktur und Platzhalter, keine Secrets oder echten Kunden. Echte Kundennamen oder interne Prompts nicht in `registry/platform.json` eintragen, solange die Seite öffentlich ist.
+* **Upload:** Der FTP-Upload (`deploy-contact.yml`) lädt ausschließlich `server/webhosting/contact.php` hoch; die Website selbst läuft über GitHub Pages (`pages.yml`, nur der Vite-Ordner `dist`). `agents-platform/` gelangt in keinen der beiden Wege.
+
 ## Kosten und Überwachung
 
 * Jeder LLM-Aufruf schreibt Tokens und Kosten (Mikro-EUR) in `usage` (idempotent pro Schritt). Das Budget je Kunde steht in dessen Konfiguration (`monthlyBudgetCents`); bei Überschreitung antwortet die API mit `402`.
