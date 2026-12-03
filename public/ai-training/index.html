@@ -13,7 +13,7 @@
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <style>
 /* VOICE everyday learning, in the look of itx-consulting.de (Geist, deep navy, gold signal from the ITx logo)
-   IDEA a transit line: four stations Router, RAG, Agents, ImmoFuchs; each project is a stop you reach
+   IDEA a transit line: three stations Router, RAG, Agents; each project is a stop you reach
    PICTURE the line map across the dark grid band, each station ring fills as tasks are ticked
    COLOUR site tokens: ink #101827 ground, navy panels, gold signal for action; station colours blue, orange, green, gold
    TYPE Geist + Geist Mono (self-hosted copies, as on the main site)
@@ -207,7 +207,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       </div>
       <div class="total"><b id="totPct">0 %</b><span id="totTxt">0 von 0 Aufgaben erledigt</span></div>
     </div>
-    <div class="map" id="map" role="img" aria-label="Lernlinie mit vier Stationen"></div>
+    <div class="map" id="map" role="img" aria-label="Lernlinie mit drei Stationen"></div>
   </div>
 </header>
 
@@ -218,7 +218,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <a href="#rag"><i style="background:var(--rag)"></i>RAG</a>
   <a href="#agents"><i style="background:var(--ok)"></i>Agents</a>
   <a href="#plan"><i style="background:var(--mute)"></i>Tagesplan</a>
-  <a href="#immofuchs"><i style="background:var(--ca)"></i>Einbau in ImmoFuchs</a>
 </div></nav>
 
 <main>
@@ -563,7 +562,7 @@ agent run "Prüfe alle Inserate und schreib mir einen Bericht"</pre>
         <li><label><input type="checkbox" data-k="a1"><span>Neue Kennzahl: monatliche Kreditrate in <code>kennzahlen()</code><small>Mit Zins und Tilgung, plus Test.</small></span></label></li>
         <li><label><input type="checkbox" data-k="a2"><span>Neues Werkzeug <code>merkliste_speichern</code><small>Erlaubt-Liste im Guardrail erweitern, Planer-Prompt anpassen.</small></span></label></li>
         <li><label><input type="checkbox" data-k="a3"><span>Strengerer Check: jede Einschätzung mindestens 20 Zeichen<small>Was passiert, wenn das Modell das nicht schafft?</small></span></label></li>
-        <li><label><input type="checkbox" data-k="a4"><span>Kostenbremse: abbrechen, wenn <code>monitor.tokens</code> zu hoch wird<small>Genau das macht ImmoFuchs mit dem KI-Budget je Kunde.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="a4"><span>Kostenbremse: abbrechen, wenn <code>monitor.tokens</code> zu hoch wird<small>So bleibt der Verbrauch je Kunde kontrollierbar.</small></span></label></li>
         <li><label><input type="checkbox" data-k="a5"><span>Eigene Prompt-Injection schreiben und prüfen, ob der Guardrail hält<small>Wenn nicht: erst Test schreiben, dann Guardrail verbessern.</small></span></label></li>
       </ul>
     </div>
@@ -594,37 +593,9 @@ agent run "Prüfe alle Inserate und schreib mir einen Bericht"</pre>
 
 <!-- ═════════ TAGESPLAN ═════════ -->
 <section class="band sec" id="plan"><div class="wrap">
-  <h2>Tagesplan: 14 Abende à etwa eine Stunde</h2>
+  <h2>Tagesplan: 12 Abende à etwa eine Stunde</h2>
   <p class="lead">Ein Tag ist ein Lernabend, kein Kalendertag. Hak den Tag ab, wenn du die Aufgaben geschafft hast. Der Fortschritt bleibt in diesem Browser gespeichert.</p>
   <ol class="days" id="days"></ol>
-</div></section>
-
-<!-- ═════════ IMMOFUCHS ═════════ -->
-<section class="band sec" id="immofuchs"><div class="wrap">
-  <div class="head"><div class="dot" style="background:var(--ca);color:var(--on-ca)">4</div>
-    <div><h2>Einbau in ImmoFuchs</h2>
-    <div class="kick">Was davon in der App schon steckt, und was der nächste Schritt wäre</div></div></div>
-  <p class="lead">Vieles kennst du schon aus ImmoFuchs, ohne dass es so hieß. Der Worker hat eine Ausweichkette über mehrere Modelle, misst den echten Verbrauch und bremst bei zu hohen Kosten. Die Lernprojekte zeigen die fehlenden Teile: Weiche nach Schwierigkeit, Suche in eigenen Texten und einen Agenten mit Guardrail.</p>
-  <div class="map3">
-    <div class="card"><h3 style="color:var(--nav)">Router und Kosten</h3>
-      <dl><dt>Schon da</dt><dd><code>worker/src/modelRouter.ts</code>: Ausweichkette Gemini 3.5 Flash-Lite, dann Flash, dann Workers AI (Llama). <code>kiBudget.ts</code> rechnet Kosten aus den echten Tokens und deckelt Euro je Kunde.</dd>
-      <dt>Was fehlt</dt><dd>Eine Weiche nach Schwierigkeit für Finn: Begriffsfragen wie „Was ist die Kappungsgrenze?“ ans kleine Modell, Analysen ans große. Dazu ein Cache für häufige Begriffsfragen, nie für Fragen zum eigenen Objekt.</dd>
-      <dt>Gelernt in</dt><dd>03-router: <code>easy()</code>, <code>SemanticCache</code>, „zu klein geroutet“ messen.</dd></dl></div>
-    <div class="card"><h3 style="color:var(--rag)">RAG und Finn</h3>
-      <dl><dt>Schon da</dt><dd><code>finnFunktionen.ts</code> gibt Finn das Produktwissen der aktuellen Seite mit, eine feste Auswahl statt Suche. <code>exposePrompt.ts</code> liest Exposé-Bilder per Vision aus.</dd>
-      <dt>Was fehlt</dt><dd>Mietrecht- und Ratgebertexte als Dokumente in Cloudflare Vectorize. Finn sucht die passenden Stellen und antwortet mit Fundstelle. Ein Testset wie <code>testset.json</code> misst jede Änderung.</dd>
-      <dt>Gelernt in</dt><dd>01-rag: <code>chunk</code>, <code>search</code>, <code>cite=True</code>, Hit-Rate.</dd></dl></div>
-    <div class="card"><h3 style="color:var(--ok)">Agents und Foto-KI</h3>
-      <dl><dt>Schon da</dt><dd>Fassaden- und PV-Dach-Schätzung: Das Modell liest nur ab, der Client rechnet die Fläche (<code>fassadePrompt.ts</code>). Das ist „Rechnen macht der Code“. <code>outputFilter.ts</code> ist ein Sicherheitsnetz nach der Antwort.</dd>
-      <dt>Was fehlt</dt><dd>Exposé-Vergleich: ein Unter-Agent pro Exposé, Kennzahlen mit den Formeln des Renditerechners, eine Rangliste mit Begründung. Nichts verlässt die App ohne Klick.</dd>
-      <dt>Gelernt in</dt><dd>02-agents: Schleife mit Obergrenze, Guardrail, Monitoring, Tests.</dd></dl></div>
-  </div>
-  <h3>Übungen</h3>
-  <ul class="todo" data-p="immo">
-    <li><label><input type="checkbox" data-k="i1"><span><code>modelRouter.ts</code> und <code>kiBudget.ts</code> lesen und mit 03-router vergleichen<small>Wo ist die Ausweichkette, wo wäre die Weiche nach Schwierigkeit?</small></span></label></li>
-    <li><label><input type="checkbox" data-k="i2"><span>Zehn echte Finn-Fragen sammeln und von Hand in „klein“ und „groß“ einteilen<small>Das ist das erste Eval-Set für ImmoFuchs.</small></span></label></li>
-    <li><label><input type="checkbox" data-k="i3"><span>Eine Idee als Konzept aufschreiben, noch ohne Code<small>Zum Beispiel Begriffs-Cache für Finn oder Mietrecht-RAG. Umsetzung dann wie immer mit Auftrag, Vorschlag und deiner Freigabe.</small></span></label></li>
-  </ul>
 </div></section>
 </main>
 
@@ -659,18 +630,15 @@ const DAYS = [
   ['agents','Guardrail und Injection','<li><code>guardrail.py</code> und IF-104 lesen</li><li>Eigene Injection als Inserat schreiben</li><li>Test dazu, Guardrail nachschärfen</li>'],
   ['agents','Rechnen im Code','<li>Kreditrate in <code>kennzahlen()</code> mit Test</li><li>Kostenbremse über <code>monitor.tokens</code></li><li><code>ausgabe/monitor.json</code> ansehen</li>'],
   ['agents','Neues Werkzeug','<li><code>merkliste_speichern</code> bauen</li><li>Erlaubt-Liste und Planer-Prompt anpassen</li><li>Strengeren Check ausprobieren</li>'],
-  ['immo','ImmoFuchs lesen','<li><code>modelRouter.ts</code>, <code>kiBudget.ts</code>, <code>outputFilter.ts</code> lesen</li><li>Je Datei notieren: welches Lernprojekt passt?</li>'],
-  ['immo','ImmoFuchs planen','<li>Zehn Finn-Fragen sammeln und einteilen</li><li>Eine Idee als Konzept aufschreiben</li><li>Mit Claude besprechen, dann freigeben</li>']
 ];
-const PN = {router:'Router', rag:'RAG', agents:'Agents', immo:'ImmoFuchs'};
+const PN = {router:'Router', rag:'RAG', agents:'Agents'};
 $('#days').innerHTML = DAYS.map((d, i) => `<li class="day" data-p="${d[0]}"><div class="no">Tag ${i+1}<small>${PN[d[0]]}</small></div><div><h4>${d[1]}</h4><ul>${d[2]}</ul></div><input type="checkbox" data-k="d${i+1}" aria-label="Tag ${i+1} erledigt"></li>`).join('');
 
 /* ── Lernlinie ── */
 const STATIONS = [
   {id:'router', name:'Router', sub:'Kosten steuern', col:'#7FA3D6'},
   {id:'rag', name:'RAG', sub:'Eigene Dokumente', col:'#E8650A'},
-  {id:'agents', name:'Agents', sub:'Selbst handeln', col:'#4AC26B'},
-  {id:'immofuchs', p:'immo', name:'ImmoFuchs', sub:'In die App', col:'#C9AA6E'}
+  {id:'agents', name:'Agents', sub:'Selbst handeln', col:'#4AC26B'}
 ];
 const boxes = () => [...document.querySelectorAll('input[data-k]')];
 const projOf = el => (el.closest('[data-p]') || {}).dataset?.p;
