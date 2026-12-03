@@ -68,13 +68,13 @@ export const skills = [
     ev: { en: "Test and acceptance responsibility in e-commerce projects.", de: "Test- und Abnahmeverantwortung in E-Commerce-Projekten." } },
   { d: "ai", l: 3, n: { en: "AI-assisted work", de: "KI-gestütztes Arbeiten" },
     keys: ["ai", "artificial intelligence", "llm", "generative ai", "genai", "machine learning", "ki", "künstliche intelligenz"],
-    ev: { en: "Built ImmoFuchs and this portfolio with AI.", de: "ImmoFuchs und dieses Portfolio mit KI gebaut." } },
+    ev: { en: "Built this portfolio and own tools with AI.", de: "Dieses Portfolio und eigene Werkzeuge mit KI gebaut." } },
   { d: "ai", l: 3, n: { en: "Agentic architectures", de: "Agentische Architekturen" },
     keys: ["agentic", "agentic ai", "ai agents", "ai agent", "multi-agent", "agent architecture", "agentic architecture", "agentic architectures", "mcp", "model context protocol", "agentische", "ki-agenten", "agentenbasiert", "agentensysteme"],
     ev: { en: "Familiar with agentic AI architectures.", de: "Vertraut mit agentischen KI-Architekturen." } },
   { d: "ai", l: 3, n: { en: "Product development", de: "Produktentwicklung" },
     keys: ["product development", "product management", "innovation", "mvp", "startup", "produktentwicklung", "produktmanagement"],
-    ev: { en: "Developed ImmoFuchs end to end.", de: "ImmoFuchs von A bis Z entwickelt." } }
+    ev: { en: "Developed own AI tools end to end.", de: "Eigene KI-Werkzeuge von A bis Z entwickelt." } }
 ];
 
 // Mentioned in job posts but not a claimed strength. Keeps the match honest.
@@ -104,7 +104,7 @@ export const facts = [
   { q: { en: "Does he know agentic AI?", de: "Kennt er agentische KI?" }, k: ["agentic", "agent", "agents", "agenten", "agentische", "agentisch", "mcp", "multi-agent"],
     a: { en: "Yes, he is familiar with agentic AI architectures and uses AI agents in his own work, for example to build this portfolio.", de: "Ja, er ist vertraut mit agentischen KI-Architekturen und nutzt KI-Agenten in der eigenen Arbeit, zum Beispiel für dieses Portfolio." } },
   { q: { en: "Does he code?", de: "Programmiert er selbst?" }, k: ["hands-on", "technical", "coding", "code", "developer", "programming", "c#", "java", "programmiert", "programmieren", "entwickler"],
-    a: { en: "Yes: C#, Java, Objective-C and SAP customizing. Today he builds tools with AI, such as ImmoFuchs.", de: "Ja: C#, Java, Objective-C und SAP-Customizing. Heute baut er Tools mit KI, zum Beispiel ImmoFuchs." } },
+    a: { en: "Yes: C#, Java, Objective-C and SAP customizing. Today he builds tools with AI.", de: "Ja: C#, Java, Objective-C und SAP-Customizing. Heute baut er Tools mit KI." } },
   { q: { en: "Languages?", de: "Sprachen?" }, k: ["language", "languages", "speak", "german", "english", "turkish", "sprache", "sprachen", "englisch", "deutsch", "türkisch"],
     a: { en: "German and Turkish native, English fluent and used daily at work.", de: "Deutsch und Türkisch als Muttersprache, Englisch fließend und täglich im Job." } },
   { q: { en: "Where is he based?", de: "Wo wohnt er?" }, k: ["where", "based", "location", "remote", "relocate", "live", "wo", "wohnt", "standort", "umzug"],
