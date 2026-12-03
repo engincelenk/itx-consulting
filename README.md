@@ -35,6 +35,13 @@ Each project lives in its own public repository and is copied into the site by `
 
 Changes there go live with the next run of this workflow (daily, on every push here, or by hand via *Run workflow*). The project repositories need no GitHub Pages of their own. They are not part of `npm run dev` / `preview`. GitHub pauses scheduled workflows after 60 days without commits in this repository.
 
+Static pages that live in this repository under `public/<name>/` (copied as they are by Vite, `noindex`):
+
+| Address | Folder | Content |
+|---|---|---|
+| `/multiagent/` | `public/multiagent/` | Structure of the Cloudflare multi-agent platform |
+| `/ai-training/` | `public/ai-training/` | Learning path through `03-router`, `01-rag`, `02-agents` with exercises and progress ticks (stored only in the visitor's browser); Geist fonts copied into `fonts/` |
+
 ## Edit content
 - `src/data/profile.js` – person, journey, expertise, case studies, values, CV focuses
 - `src/data/knowledge.js` – answers for “Ask my portfolio”, skill terms for “Challenge me”
