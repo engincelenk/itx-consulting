@@ -280,7 +280,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="lane">
     <h3>Einlesen · nachts und bei Änderungen</h3>
     <ol class="steps">
-      <li class="cust"><span class="who">Beim Kunden</span><b>Drive-Ordner „KI-Wissen“</b>Dokumente als Google Docs, PDF oder Text. Der Kunde entscheidet, was darin liegt.<small>Freigabe: Betrachter</small></li>
+      <li class="cust"><span class="who">Beim Kunden</span><b>Ordner <code>02-freigegeben</code></b>Dokumente als Google Docs, PDF oder Text. Nur was hier liegt, wird gelesen. Der Kunde entscheidet, was freigegeben wird.<small>Freigabe: Betrachter</small></li>
       <li class="cust"><span class="who">Beim Kunden</span><b>Freigabe für den Dienstkonto</b>Der Ordner wird mit einer technischen Adresse geteilt, nur als Betrachter, nur dieser Ordner.<small>Widerruf jederzeit mit einem Klick</small></li>
       <li class="itx"><span class="who">ITx-Worker</span><b>Sync-Worker liest</b>Drive-API, Lesezugriff. Holt nur neue und geänderte Dateien, erkennt gelöschte.<small>Geplant als eigener Worker, Zeitplan per Cron</small></li>
       <li class="itx"><span class="who">ITx-Worker</span><b>Schneiden und indexieren</b>Text in Stücke teilen, Fundstelle und Drive-Link merken, Suchindex aktualisieren.<small>Je Kunde getrennt, <code>customer_id</code> an jedem Eintrag</small></li>
@@ -298,13 +298,29 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </ol>
   </div>
 
+  <h3>Ordnerstruktur in Drive</h3>
+  <div class="two" style="margin-top:10px">
+<pre>ITx-Wissensspeicher/
+├─ _vorlagen/            <span class="c"># Mustertexte, Ordnerregel, Checkliste</span>
+├─ kunde-a/
+│  ├─ 01-eingang/        <span class="c"># Rohmaterial, wird nicht gelesen</span>
+│  ├─ 02-freigegeben/    <span class="c"># geprüft, wird eingelesen</span>
+│  └─ 03-archiv/         <span class="c"># Altes, wird nicht gelesen</span>
+└─ kunde-b/
+   └─ (gleiche Struktur)</pre>
+    <div>
+      <p><b>Ein Weg in eine Richtung:</b> Neues landet in <code>01-eingang</code>, wird geprüft (keine personenbezogenen Daten, nichts Vertrauliches ohne Freigabe) und dann nach <code>02-freigegeben</code> verschoben. Der Sync-Worker liest ausschließlich diesen Ordner. Veraltete Dokumente wandern nach <code>03-archiv</code> und verschwinden dadurch beim nächsten Lauf aus dem Suchindex.</p>
+      <p class="small">Jeder Kunde hat seinen eigenen Ordnerbaum und seine eigene Freigabe, nie eine gemeinsame. Beispielnamen <code>kunde-a</code> und <code>kunde-b</code> entsprechen den Beispielkunden in <code>agents-platform/</code>.</p>
+    </div>
+  </div>
+
   <h3>Berechtigungen</h3>
   <div class="cols c2">
     <div class="card"><h3>Vorgeschlagenes Vorgehen</h3>
       <ul>
         <li><b>Dienstkonto statt Nutzerkonto:</b> Der Kunde teilt einen Ordner mit einer technischen Adresse. Kein Zugriff auf Postfach, Kalender oder das übrige Drive.</li>
         <li><b>Nur Betrachter:</b> Der Dienst kann nichts ändern, verschieben oder löschen. Die Drive-API wird nur mit dem Lese-Scope angesprochen.</li>
-        <li><b>Ein Ordner = ein Wissensraum:</b> Wer den Raum abfragen darf, legt der Kunde fest. Unterordner erben die Freigabe.</li>
+        <li><b>Ein Kundenordner = ein Wissensraum:</b> Gelesen wird nur <code>02-freigegeben</code> des jeweiligen Kunden. Wer den Raum abfragen darf, legt der Kunde fest. Unterordner erben die Freigabe.</li>
         <li><b>Schlüssel:</b> Der Schlüssel des Dienstkontos liegt als Secret im Worker, nie im Repo. Er wird regelmäßig erneuert.</li>
         <li><b>Widerruf:</b> Der Kunde entzieht die Freigabe im Drive. Der nächste Sync-Lauf findet nichts mehr, wir löschen die Kopie.</li>
       </ul></div>
