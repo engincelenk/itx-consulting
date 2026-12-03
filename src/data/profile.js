@@ -148,7 +148,7 @@ export const domains = [
       "IPMA D · PSM I · PSPO I · ITIL"] },
   { id: "ai", icon: "Sparkles", title: { en: "AI & Agentic", de: "KI & Agentic" },
     keywords: [{ en: "Agentic Architectures", de: "Agentische Architekturen" }, { en: "AI Applications", de: "KI-Anwendungen" }, { en: "AI-assisted Security", de: "KI-gestützte Security" }, { en: "Product Development", de: "Produktentwicklung" }],
-    evidence: [{ en: "Familiar with agentic AI architectures", de: "Vertraut mit agentischen KI-Architekturen" }, { en: "Built ImmoFuchs", de: "ImmoFuchs entwickelt" }, { en: "Built this portfolio with AI", de: "Dieses Portfolio mit KI gebaut" }] }
+    evidence: [{ en: "Familiar with agentic AI architectures", de: "Vertraut mit agentischen KI-Architekturen" }, { en: "Built this portfolio with AI", de: "Dieses Portfolio mit KI gebaut" }] }
 ];
 
 /* Success story, confirmed by the VDA press release and trade press. The award followed in Feb 2024. */
@@ -213,7 +213,6 @@ export const trainings = [
   { year: 2018, name: "Design Thinking" }
 ];
 
-export const sideProject = { name: "ImmoFuchs", link: "https://immofuchs.info", text: { en: "Real estate analysis product, built independently with AI.", de: "Immobilien-Analyseprodukt, eigenständig mit KI entwickelt." } };
 
 /* One CV per language. */
 export const cv = {

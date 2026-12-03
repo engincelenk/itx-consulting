@@ -1,11 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
 import SectionHead from "./SectionHead.jsx";
-import { values, quote, person, certificates, trainings, sideProject } from "../data/profile.js";
+import { values, quote, person, certificates, trainings } from "../data/profile.js";
 import { useLang } from "../i18n.jsx";
 
 export default function About() {
   const { t, L, lang } = useLang();
-  const p = L(person), sp = L(sideProject), tr = L(trainings);
+  const p = L(person), tr = L(trainings);
   return (
     <section id="about" aria-labelledby="about-title" className="section">
       <div className="wrap">
@@ -18,10 +17,6 @@ export default function About() {
             </div>
             <blockquote className="mt-6 border-l-2 border-signal pl-4 text-lg font-medium leading-snug">{lang === "de" ? `„${L(quote)}“` : `“${L(quote)}”`}</blockquote>
             <ul className="mt-6 flex flex-wrap gap-2">{L(values).map(v => <li key={v} className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-snow/85">{v}</li>)}</ul>
-            <a href={sp.link} target="_blank" rel="noopener" className="mt-6 flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] p-4 transition-colors hover:bg-white/[0.07] lg:mt-auto">
-              <span><span className="block text-sm font-semibold">{t("sideProject")}: {sp.name}</span><span className="block text-xs text-mist">{sp.text}</span></span>
-              <ArrowUpRight size={18} className="flex-none text-signal" />
-            </a>
           </div>
           <div className="panel p-6 lg:col-span-2">
             <p className="label">{t("certificates")}</p>
