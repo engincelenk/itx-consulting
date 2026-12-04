@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#101827">
-<title>AI Training: Wissensassistent und Lernpfad</title>
-<meta name="description" content="AI Training von ITx Consulting: Use Case Wissensassistent auf Firmendokumenten mit Google Drive als Ablage, dazu der Lernpfad Router, RAG und Agents.">
+<title>AI Training: KI-Sprachassistent und Lernpfad</title>
+<meta name="description" content="AI Training von ITx Consulting: Use Case KI-Sprachassistent für Telefone, für alle Gewerbe. Gute Dokumente als Grundlage, Beispieldokumente, Google Drive als Ablage und der Lernpfad Router, RAG und Agents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -202,8 +202,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="top">
       <div>
         <div class="label">AI Training · ITx Consulting</div>
-        <h1>AI Training mit Praxisbeispiel</h1>
-        <p>Ein Wissensassistent, der im Mittelstand aus den eigenen Dokumenten antwortet, mit Quelle und ohne Raten. Die Dokumente liegen in einem Google-Drive-Ordner des Kunden. Darunter der Lernpfad mit den drei Bausteinen Router, RAG und Agents, jeweils mit Code, Befehlen und Übungen.</p>
+        <h1>AI Training: KI-Sprachassistent fürs Telefon</h1>
+        <p>Ein Assistent, der das Telefon eines Betriebs annimmt: Öffnungszeiten, Preise, Termine, häufige Fragen. Er antwortet aus den eigenen Dokumenten des Betriebs, mit Quelle und ohne Raten. Das gilt für jedes Gewerbe: Handwerk, Praxis, Friseur, Restaurant. <b>Wichtig bei jedem KI-Projekt: Die Antworten sind nur so gut wie die Dokumente.</b> Darunter der Lernpfad mit Router, RAG und Agents, jeweils mit Code und Übungen.</p>
       </div>
       <div class="total"><b id="totPct">0 %</b><span id="totTxt">0 von 0 Aufgaben erledigt</span></div>
     </div>
@@ -213,6 +213,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <nav aria-label="Abschnitte"><div class="wrap">
   <a href="#usecase"><i style="background:var(--ca)"></i>Use Case</a>
+  <a href="#dokumente"><i style="background:var(--ca)"></i>Dokumente</a>
   <a href="#drive"><i style="background:var(--nav)"></i>Google Drive</a>
   <a href="#router"><i style="background:var(--nav)"></i>Router</a>
   <a href="#rag"><i style="background:var(--rag)"></i>RAG</a>
@@ -224,48 +225,111 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <!-- ═════════ USE CASE ═════════ -->
 <section class="band sec" id="usecase"><div class="wrap">
   <div class="head"><div class="dot" style="background:var(--ca);color:var(--on-ca)">A</div>
-    <div><h2>Use Case: Wissensassistent für den Mittelstand</h2>
-    <div class="kick">Typisches Szenario, keine Kundenreferenz · Kern ist RAG (Station 2), Kosten steuert der Router (Station 1)</div></div></div>
-  <p class="lead">Ein Maschinenbauer, ein Anlagenservice, ein Handwerksbetrieb: Das Wissen steckt in Handbüchern, Angebotsvorlagen, Wartungsverträgen und Verfahrensanweisungen, verteilt auf Ordner und auf die Köpfe weniger Leute. Neue Kolleginnen und Kollegen fragen dieselben fünf Experten, und die Experten suchen in denselben Ordnern.</p>
-  <p class="small"><span class="pill">Beispiel-Szenario</span><span class="pill">Alle Fragen und Dokumente unten sind ausgedacht</span></p>
+    <div><h2>Use Case: KI-Sprachassistent für Telefone, für alle Gewerbe</h2>
+    <div class="kick">Typisches Szenario, keine Kundenreferenz · Wissen kommt per RAG (Station 2), Kosten steuert der Router (Station 1)</div></div></div>
+  <p class="lead">Das Telefon klingelt, während alle Hände voll zu tun haben. Beim Handwerker auf der Baustelle, in der Praxis am Empfang, im Salon beim Haareschneiden, im Restaurant zur Stoßzeit. Der Sprachassistent nimmt den Anruf an, beantwortet die üblichen Fragen und notiert Termine. Er sagt offen, dass er ein digitaler Assistent ist.</p>
+  <p class="small"><span class="pill">Beispiel-Szenario</span><span class="pill">Alle Fragen, Firmen und Dokumente sind ausgedacht</span></p>
 
   <div class="two" style="margin-top:20px">
     <div>
-      <h3 style="margin-top:0">Was der Assistent tut</h3>
-      <p>Wer fragt, bekommt eine kurze Antwort <b>mit Fundstelle</b>. Steht nichts in den Dokumenten, sagt der Assistent das ehrlich. Er erfindet nichts und bearbeitet nichts: Er liest nur.</p>
-      <div class="qa"><div class="q">„Welche Wartungsintervalle gelten für Baureihe X laut Servicevertrag?“</div>
-        <div class="a">Laut Servicevertrag-Muster, Abschnitt 4.2, ist die Hauptwartung jährlich fällig. Zwischenprüfungen sind dort nicht vorgesehen.</div>
-        <span class="src">Quelle: Servicevertrag-Muster.pdf · Abschnitt 4.2 · geändert am 12.10.</span></div>
-      <div class="qa"><div class="q">„Dürfen wir Kunden eine verlängerte Garantie anbieten?“</div>
-        <div class="a">Dazu steht nichts in den Dokumenten. Bitte beim Vertrieb nachfragen.</div>
-        <span class="src">Keine Fundstelle · Anfrage wird für das Testset vorgemerkt</span></div>
-      <p class="small">Die zweite Antwort ist gewollt. Sie ist das, was ein Assistent im Betrieb von einem Chat-Bot unterscheidet, der gut klingt und falsch liegt.</p>
+      <h3 style="margin-top:0">Was der Assistent am Telefon tut</h3>
+      <ul class="plain">
+        <li><b>Anrufe annehmen</b> und begrüßen, auch außerhalb der Öffnungszeiten.</li>
+        <li><b>Fragen beantworten:</b> Öffnungszeiten, Preise, Anfahrt, häufige Fragen. Die Antworten kommen aus den Firmendokumenten (RAG).</li>
+        <li><b>Termine aufnehmen:</b> Name, Rückrufnummer, Wunschtag, Anliegen. Die Regeln dafür stehen im Dokument „Terminregeln“.</li>
+        <li><b>Weitergeben:</b> Notfall, Beschwerde oder Unsicherheit gehen an einen Menschen.</li>
+      </ul>
+      <div class="qa"><div class="q">Anrufer: „Wann habt ihr morgen offen, und was kostet die Anfahrt?“</div>
+        <div class="a">Morgen sind wir von 7:30 bis 16:30 Uhr erreichbar. Die Anfahrt kostet innerhalb von 20 Kilometern pauschal 39 Euro. Den Endpreis nennt der Monteur vor Ort.</div>
+        <span class="src">Quelle: oeffnungszeiten.md und preisliste.md · Stand 01.12.2026</span></div>
+      <div class="qa"><div class="q">Anrufer: „Machen Sie auch Solaranlagen?“</div>
+        <div class="a">Das kann ich Ihnen leider nicht sicher sagen. Ich notiere Ihre Nummer, und ein Kollege ruft Sie zurück.</div>
+        <span class="src">Keine Fundstelle · Frage wird vorgemerkt, damit das Dokument ergänzt wird</span></div>
+      <p class="small">Die zweite Antwort ist gewollt. Ein guter Assistent erfindet nichts. Er sagt „weiß ich nicht“ und gibt weiter.</p>
     </div>
     <div class="card">
       <h3 style="margin-top:0">Nutzen für den Betrieb</h3>
       <ul class="plain">
-        <li><b>Einarbeitung:</b> Neue Mitarbeitende finden Antworten selbst und mit Beleg, statt Experten zu unterbrechen.</li>
-        <li><b>Weniger Suchzeit:</b> Eine Frage statt fünf Ordner. Die Fundstelle führt direkt in das Drive-Dokument.</li>
-        <li><b>Wissen bleibt im Haus:</b> Was in Dokumenten steht, ist nicht mehr an einzelne Personen gebunden.</li>
+        <li><b>Kein verpasster Anruf:</b> Auch in der Mittagspause oder abends wird jede Frage beantwortet oder ein Rückruf notiert.</li>
+        <li><b>Ruhe im Betrieb:</b> Die immer gleichen Fragen („Wann habt ihr offen?“) beantwortet der Assistent.</li>
+        <li><b>Gleiche Auskunft für alle:</b> Er sagt immer dasselbe, nämlich das, was im Dokument steht.</li>
         <li><b>Kontrollierte Kosten:</b> Einfache Fragen laufen über ein kleines Modell, ein Monatsbudget bremst die Rechnung (siehe <a href="#router">Router</a>).</li>
-        <li><b>Messbar statt Bauchgefühl:</b> Ein Testset aus echten Fragen des Kunden zeigt vor dem Start und nach jeder Änderung, wie gut die Antworten sind (siehe <a href="#rag">RAG</a>).</li>
+        <li><b>Messbar statt Bauchgefühl:</b> Ein Testset aus echten Anruferfragen zeigt, wie gut die Antworten sind (siehe <a href="#rag">RAG</a>).</li>
       </ul>
-      <p class="small">Zahlen wie „Minuten gespart pro Woche“ nennen wir erst nach dem Pilot, aus den Messwerten des Kunden. Vorher wären sie geraten.</p>
+      <p class="small">Zahlen wie „Anrufe gespart pro Woche“ nennen wir erst nach dem Pilot, aus den Messwerten des Betriebs. Vorher wären sie geraten.</p>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;border-left:4px solid var(--ca)">
+    <h3 style="margin-top:0">Warum gute Dokumente bei jedem KI-Projekt zählen</h3>
+    <p>Eine KI weiß nichts über deinen Betrieb. Sie kennt nur, was du ihr gibst. Das gilt für den Sprachassistenten genauso wie für jedes andere KI-Projekt.</p>
+    <ul class="plain">
+      <li><b>Falsche Preisliste, falsche Antwort.</b> Steht dort ein alter Preis, nennt die KI am Telefon den alten Preis, freundlich und sicher.</li>
+      <li><b>Keine Antwort im Dokument, keine gute Antwort.</b> Fehlt eine Info, kann die KI nur raten oder weitergeben. Gut ist, wenn sie weitergibt.</li>
+      <li><b>Zwei widersprüchliche Fassungen</b> verwirren Menschen und KI gleichermaßen.</li>
+      <li><b>Das Modell ist selten das Problem.</b> Bessere Dokumente bringen meist mehr als ein größeres Modell.</li>
+    </ul>
+    <p class="small">Darum beginnt jedes Projekt bei uns mit den Dokumenten, nicht mit der Technik. Mehr dazu und Beispiele zum Ansehen: <a href="#dokumente">Abschnitt Dokumente</a>.</p>
   </div>
 
   <h3>Wie das Training abläuft</h3>
   <div class="cols c2 ph">
     <div class="card"><b class="n">PHASE 1 · HALBER TAG</b><h3>Grundlagen und Spielregeln</h3>
-      <ul><li>Wie ein Sprachmodell antwortet und warum es raten kann</li><li>Was RAG ändert: erst suchen, dann antworten, mit Quelle</li><li>Datenschutz in der Praxis: was in den Ordner darf und was nicht</li></ul></div>
+      <ul><li>Wie ein Sprachmodell antwortet, warum es raten kann und warum gute Dokumente das verhindern</li><li>Was RAG ändert: erst suchen, dann antworten, mit Quelle</li><li>Datenschutz in der Praxis: was in den Ordner darf und was nicht</li></ul></div>
     <div class="card"><b class="n">PHASE 2 · ETWA 1 WOCHE</b><h3>Dokumente und Testfragen sammeln</h3>
-      <ul><li>Gemeinsam 20 bis 30 echte Fragen aus dem Alltag sammeln</li><li>Passende Dokumente auswählen und im Drive-Ordner ablegen</li><li>Von Hand festhalten, wo die richtige Antwort steht</li></ul></div>
+      <ul><li>Gemeinsam 20 bis 30 echte Anruferfragen sammeln</li><li>Dokumente schreiben oder aufräumen (Preise, Zeiten, FAQ, Terminregeln) und im Drive-Ordner ablegen</li><li>Von Hand festhalten, wo die richtige Antwort steht</li></ul></div>
     <div class="card"><b class="n">PHASE 3 · PILOT</b><h3>Kleiner Kreis, echte Fragen</h3>
-      <ul><li>Wenige Nutzer, ein Wissensraum (ein Ordner)</li><li>Wöchentlich: unbeantwortete Fragen ansehen, Lücken in den Dokumenten schließen</li><li>Trefferquote am Testset messen und festhalten</li></ul></div>
+      <ul><li>Zuerst mit internen Testanrufen, dann mit einer Rufnummer im Echtbetrieb</li><li>Wöchentlich: unbeantwortete Fragen ansehen, Lücken in den Dokumenten schließen</li><li>Trefferquote am Testset messen und festhalten</li></ul></div>
     <div class="card"><b class="n">PHASE 4 · BETRIEB</b><h3>Übergabe</h3>
-      <ul><li>Der Kunde pflegt seine Dokumente, wir den Dienst</li><li>Monatsverbrauch und Qualität auf einen Blick</li><li>Optional: weitere Wissensräume, später Agenten (<a href="#agents">Station 3</a>)</li></ul></div>
+      <ul><li>Der Kunde pflegt seine Dokumente (z. B. neue Preise), wir den Dienst</li><li>Monatsverbrauch und Qualität auf einen Blick</li><li>Optional: weitere Wissensräume, später Agenten (<a href="#agents">Station 3</a>)</li></ul></div>
   </div>
-  <p class="small" style="margin-top:14px">Technische Grundlage ist die <a href="/multiagent/">Struktur der Agenten-Plattform</a> (Seite „multiagent“) und das Starter-Repo <a href="https://github.com/engincelenk/itx-consulting/tree/main/agents-platform"><code>agents-platform/</code></a>: ein Orchestrator-Worker pro Kunde, eigene API-Schlüssel, Kostenzähler und EU-Datenhaltung. Der Wissensassistent wäre dort ein weiterer Agent.</p>
+  <p class="small" style="margin-top:14px">Technische Grundlage ist die <a href="/multiagent/">Struktur der Agenten-Plattform</a> (Seite „multiagent“) und das Starter-Repo <a href="https://github.com/engincelenk/itx-consulting/tree/main/agents-platform"><code>agents-platform/</code></a>: ein Orchestrator-Worker pro Kunde, eigene API-Schlüssel, Kostenzähler und EU-Datenhaltung. Der Sprachassistent wäre dort ein weiterer Agent. Die Telefonanbindung (Sprache zu Text und zurück) ist ein eigener Baustein und noch nicht gebaut. Hier geht es um das Wissen dahinter.</p>
+</div></section>
+
+<!-- ═════════ DOKUMENTE ═════════ -->
+<section class="band sec" id="dokumente"><div class="wrap">
+  <div class="head"><div class="dot" style="background:var(--ca);color:var(--on-ca)">D</div>
+    <div><h2>Dokumente: das Fundament jedes KI-Projekts</h2>
+    <div class="kick">Beispieldokumente zum Ansehen · alles ausgedacht, für jedes Gewerbe anpassbar</div></div></div>
+  <p class="lead">Bevor eine KI etwas beantworten kann, braucht sie Texte, aus denen sie die Antwort nimmt. Je klarer die Texte, desto besser die Antworten. Deshalb schreiben wir zuerst ein paar einfache Dokumente, und zwar mit dem Betrieb gemeinsam.</p>
+
+  <div class="two">
+    <div class="card"><h3 style="margin-top:0">Gutes Dokument</h3>
+      <ul>
+        <li>Klarer Titel und <b>„Stand: Datum“</b></li>
+        <li>Ganze Sätze mit Zahl und Einheit: „Die Anfahrt kostet 39 Euro.“</li>
+        <li>Ein Thema pro Dokument, aussagekräftiger Dateiname</li>
+        <li>Nur eine aktuelle Fassung, Altes im Archiv</li>
+        <li>Steht drin, was die KI <b>nicht</b> beantworten soll</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">Schlechtes Dokument</h3>
+      <ul>
+        <li>Notizzettel: „Preise irgendwie erhöhen?“</li>
+        <li>Kein Datum, unklar was gilt</li>
+        <li>Foto oder Scan statt Text</li>
+        <li>Alte und neue Preisliste im selben Ordner</li>
+        <li>Namen und Telefonnummern von Privatleuten</li>
+      </ul></div>
+  </div>
+
+  <h3>Die Beispieldokumente</h3>
+  <p>Fünf Dokumente braucht fast jeder Betrieb am Telefon. Sie liegen im Ordner <code>02-freigeben</code> der Beispielkunden.</p>
+  <div class="scroll"><table>
+    <tr><th>Dokument</th><th>Wofür</th><th>Beispiel Handwerk (Kunde-a)</th><th>Beispiel Friseur (Kunde-b)</th></tr>
+    <tr><td>Öffnungszeiten</td><td>„Wann habt ihr offen?“</td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/02-freigeben/oeffnungszeiten.md">oeffnungszeiten.md</a></td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-b/02-freigeben/oeffnungszeiten.md">oeffnungszeiten.md</a></td></tr>
+    <tr><td>Preisliste</td><td>„Was kostet das?“</td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/02-freigeben/preisliste.md">preisliste.md</a></td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-b/02-freigeben/preisliste.md">preisliste.md</a></td></tr>
+    <tr><td>Häufige Fragen</td><td>Alles, was oft gefragt wird</td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/02-freigeben/faq.md">faq.md</a></td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-b/02-freigeben/faq.md">faq.md</a></td></tr>
+    <tr><td>Terminregeln</td><td>Wie Termine vergeben werden, was ein Notfall ist</td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/02-freigeben/terminregeln.md">terminregeln.md</a></td><td>folgt im Pilot</td></tr>
+    <tr><td>Telefonleitfaden</td><td>Begrüßung, Regeln, wann an Menschen übergeben wird</td><td><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/02-freigeben/telefonleitfaden.md">telefonleitfaden.md</a></td><td>folgt im Pilot</td></tr>
+  </table></div>
+
+  <h3>Vorlagen und Gegenbeispiele</h3>
+  <ul class="plain">
+    <li><a href="https://github.com/engincelenk/itx-consulting/tree/main/public/ai-training/beispiele/ITx-Wissensspeicher/Vorlagen">Ordner Vorlagen</a>: Ordnerregel, Checkliste „Ist das Dokument gut genug?“, FAQ-Vorlage.</li>
+    <li><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/01-eingang/notizen-chef-ungeprueft.md">01-eingang</a>: ein ungeprüfter Notizzettel, wird nicht gelesen.</li>
+    <li><a href="https://github.com/engincelenk/itx-consulting/blob/main/public/ai-training/beispiele/ITx-Wissensspeicher/Kunde-a/03-archiv/preisliste-2024.md">03-archiv</a>: eine veraltete Preisliste, wird nicht gelesen.</li>
+  </ul>
+  <p class="small">Alle Beispiele zusammen: <a href="https://github.com/engincelenk/itx-consulting/tree/main/public/ai-training/beispiele/ITx-Wissensspeicher">ITx-Wissensspeicher im Repo</a>. Die gleiche Ordnerstruktur ist in Google Drive angelegt (siehe nächster Abschnitt).</p>
 </div></section>
 
 <!-- ═════════ GOOGLE DRIVE ═════════ -->
@@ -279,7 +343,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="lane">
     <h3>Einlesen · nachts und bei Änderungen</h3>
     <ol class="steps">
-      <li class="cust"><span class="who">Beim Kunden</span><b>Ordner <code>02-freigegeben</code></b>Dokumente als Google Docs, PDF oder Text. Nur was hier liegt, wird gelesen. Der Kunde entscheidet, was freigegeben wird.<small>Freigabe: Betrachter</small></li>
+      <li class="cust"><span class="who">Beim Kunden</span><b>Ordner <code>02-freigeben</code></b>Dokumente als Google Docs, PDF oder Text. Nur was hier liegt, wird gelesen. Der Kunde entscheidet, was freigegeben wird.<small>Freigabe: Betrachter</small></li>
       <li class="cust"><span class="who">Beim Kunden</span><b>Freigabe für den Dienstkonto</b>Der Ordner wird mit einer technischen Adresse geteilt, nur als Betrachter, nur dieser Ordner.<small>Widerruf jederzeit mit einem Klick</small></li>
       <li class="itx"><span class="who">ITx-Worker</span><b>Sync-Worker liest</b>Drive-API, Lesezugriff. Holt nur neue und geänderte Dateien, erkennt gelöschte.<small>Geplant als eigener Worker, Zeitplan per Cron</small></li>
       <li class="itx"><span class="who">ITx-Worker</span><b>Schneiden und indexieren</b>Text in Stücke teilen, Fundstelle und Drive-Link merken, Suchindex aktualisieren.<small>Je Kunde getrennt, <code>customer_id</code> an jedem Eintrag</small></li>
@@ -300,16 +364,16 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <h3>Ordnerstruktur in Drive</h3>
   <div class="two" style="margin-top:10px">
 <pre>ITx-Wissensspeicher/
-├─ _vorlagen/            <span class="c"># Mustertexte, Ordnerregel, Checkliste</span>
-├─ kunde-a/
+├─ Vorlagen/             <span class="c"># Mustertexte, Ordnerregel, Checkliste</span>
+├─ Kunde-a/
 │  ├─ 01-eingang/        <span class="c"># Rohmaterial, wird nicht gelesen</span>
-│  ├─ 02-freigegeben/    <span class="c"># geprüft, wird eingelesen</span>
+│  ├─ 02-freigeben/      <span class="c"># geprüft, wird eingelesen</span>
 │  └─ 03-archiv/         <span class="c"># Altes, wird nicht gelesen</span>
-└─ kunde-b/
+└─ Kunde-b/
    └─ (gleiche Struktur)</pre>
     <div>
-      <p><b>Ein Weg in eine Richtung:</b> Neues landet in <code>01-eingang</code>, wird geprüft (keine personenbezogenen Daten, nichts Vertrauliches ohne Freigabe) und dann nach <code>02-freigegeben</code> verschoben. Der Sync-Worker liest ausschließlich diesen Ordner. Veraltete Dokumente wandern nach <code>03-archiv</code> und verschwinden dadurch beim nächsten Lauf aus dem Suchindex.</p>
-      <p class="small">Jeder Kunde hat seinen eigenen Ordnerbaum und seine eigene Freigabe, nie eine gemeinsame. Beispielnamen <code>kunde-a</code> und <code>kunde-b</code> entsprechen den Beispielkunden in <code>agents-platform/</code>.</p>
+      <p><b>Ein Weg in eine Richtung:</b> Neues landet in <code>01-eingang</code>, wird geprüft (keine personenbezogenen Daten, nichts Vertrauliches ohne Freigabe, Checkliste siehe <a href="#dokumente">Dokumente</a>) und dann nach <code>02-freigeben</code> verschoben. Der Sync-Worker liest ausschließlich diesen Ordner. Veraltete Dokumente wandern nach <code>03-archiv</code> und verschwinden dadurch beim nächsten Lauf aus dem Suchindex.</p>
+      <p class="small">Jeder Kunde hat seinen eigenen Ordnerbaum und seine eigene Freigabe, nie eine gemeinsame. Beispielnamen <code>Kunde-a</code> und <code>Kunde-b</code> entsprechen den Beispielkunden in <code>agents-platform/</code>.</p>
     </div>
   </div>
 
@@ -319,7 +383,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <ul>
         <li><b>Dienstkonto statt Nutzerkonto:</b> Der Kunde teilt einen Ordner mit einer technischen Adresse. Kein Zugriff auf Postfach, Kalender oder das übrige Drive.</li>
         <li><b>Nur Betrachter:</b> Der Dienst kann nichts ändern, verschieben oder löschen. Die Drive-API wird nur mit dem Lese-Scope angesprochen.</li>
-        <li><b>Ein Kundenordner = ein Wissensraum:</b> Gelesen wird nur <code>02-freigegeben</code> des jeweiligen Kunden. Wer den Raum abfragen darf, legt der Kunde fest. Unterordner erben die Freigabe.</li>
+        <li><b>Ein Kundenordner = ein Wissensraum:</b> Gelesen wird nur <code>02-freigeben</code> des jeweiligen Kunden. Wer den Raum abfragen darf, legt der Kunde fest. Unterordner erben die Freigabe.</li>
         <li><b>Schlüssel:</b> Der Schlüssel des Dienstkontos liegt als Secret im Worker, nie im Repo. Er wird regelmäßig erneuert.</li>
         <li><b>Widerruf:</b> Der Kunde entzieht die Freigabe im Drive. Der nächste Sync-Lauf findet nichts mehr, wir löschen die Kopie.</li>
       </ul></div>

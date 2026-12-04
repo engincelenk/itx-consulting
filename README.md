@@ -40,7 +40,7 @@ Static pages that live in this repository under `public/<name>/` (copied as they
 | Address | Folder | Content |
 |---|---|---|
 | `/multiagent/` | `public/multiagent/` | Structure of the Cloudflare multi-agent platform |
-| `/ai-training/` | `public/ai-training/` | Use case "knowledge assistant on company documents" with Google Drive plan (not built), then learning path through `03-router`, `01-rag`, `02-agents` with exercises and progress ticks (stored only in the visitor's browser); Geist fonts copied into `fonts/` |
+| `/ai-training/` | `public/ai-training/` | Use case "AI voice assistant for phones, any trade" with a documents section (example docs in `public/ai-training/beispiele/`) and Google Drive plan (not built), then learning path through `03-router`, `01-rag`, `02-agents` with exercises and progress ticks (stored only in the visitor's browser); Geist fonts copied into `fonts/` |
 
 ## Edit content
 - `src/data/profile.js` – person, journey, expertise, case studies, values, CV focuses
