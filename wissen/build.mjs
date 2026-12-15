@@ -5,6 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { marked } from "marked";
 
 const USER = "engincelenk";
+const REPO = "engincelenk/itx-consulting", BRANCH = "main";
+const marked_umd = readFileSync("node_modules/marked/lib/marked.umd.js", "utf8");
+const editor = readFileSync("editor.js", "utf8");
 const order = [
   "index", "git-repos/index", "git-repos/devops", "git-repos/security", "git-repos/ki",
   "it-wissen/index", "it-wissen/git", "it-wissen/linux", "projekte", "meine-repos", "eingang",
@@ -43,6 +46,7 @@ async function reposMarkdown() {
 
 const ids = new Set(order.map(idOf));
 let body = "", toc = "";
+const sources = {};
 for (const p of order) {
   let md = p === "meine-repos" ? await reposMarkdown() : readFileSync(`src/content/${p}.md`, "utf8");
   // interne .md-Links -> Anker
@@ -53,8 +57,10 @@ for (const p of order) {
   const html = marked.parse(md);
   const title = (md.match(/^# (.+)$/m) || [, p])[1];
   const id = idOf(p);
+  const editable = p !== "meine-repos";
+  if (editable) sources[id] = { path: `wissen/src/content/${p}.md`, md: readFileSync(`src/content/${p}.md`, "utf8") };
   toc += `<a href="#${id}"${p.includes("/") && !p.endsWith("/index") ? ' class="sub"' : ""}>${esc(title)}</a>`;
-  body += `<section id="${id}">${html}</section>\n`;
+  body += `<section id="${id}" data-edit="${editable ? 1 : 0}"><div class="view">${html}</div></section>\n`;
 }
 
 const page = `<!doctype html>
@@ -72,11 +78,18 @@ nav a.sub{padding-left:1rem;color:var(--mut);font-size:.92em}nav a:hover{color:v
 main{max-width:52rem;padding:1.5rem 2rem 4rem;min-width:0}
 section{padding-bottom:1.5rem;border-bottom:1px solid var(--bd);margin-bottom:1.5rem}
 a{color:var(--ac)}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid var(--bd);padding:.35rem .7rem;text-align:left}
+.bar{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}button{font:inherit;padding:.25rem .7rem;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:6px;cursor:pointer}button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.ed textarea{width:100%;min-height:22rem;box-sizing:border-box;font:14px/1.5 ui-monospace,monospace;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:.7rem}.prev{border:1px solid var(--bd);border-radius:6px;padding:0 1rem;overflow:auto;max-height:30rem}
+#msg{position:fixed;bottom:1rem;right:1rem;background:var(--cd);border:1px solid var(--bd);padding:.6rem 1rem;border-radius:8px;max-width:22rem;display:none}
+@media(max-width:760px){.ed{grid-template-columns:1fr}}
 pre{background:var(--cd);padding:1rem;overflow:auto;border-radius:6px}code{font-size:.92em}
 @media(max-width:760px){body{display:block}nav{position:static;width:auto;height:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:1rem}}
 </style></head><body>
 <nav><b>ITx Wissen</b>${toc}</nav>
 <main>${body}</main>
+<script>${marked_umd}</script>
+<script>window.WIKI=${JSON.stringify({ repo: REPO, branch: BRANCH, ids: [...ids], sources }).replace(/</g, "\\u003c")};</script>
+<script>${editor}</script>
 </body></html>`;
 mkdirSync("out", { recursive: true });
 writeFileSync("out/index.html", page);
