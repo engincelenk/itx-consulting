@@ -10,6 +10,5 @@
 | [/cofon/](https://www.itx-consulting.de/cofon/) | Projekt CoFon (Demo) |
 | [/multiagent/](https://www.itx-consulting.de/multiagent/) | Struktur der Cloudflare-Multi-Agent-Plattform |
 | [/ai-training/](https://www.itx-consulting.de/ai-training/) | KI-Training: Sprachassistent, RAG, Agenten |
-| [/tech-check.html](https://www.itx-consulting.de/tech-check.html) | Tech-Check |
 
 Quelle der Seite: [engincelenk/itx-consulting](https://github.com/engincelenk/itx-consulting). Neue Projekte hier ergänzen, wenn sie in `.github/workflows/pages.yml` oder `public/` dazukommen.

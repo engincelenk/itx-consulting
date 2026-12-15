@@ -32,8 +32,7 @@ export default defineConfig({
         portfolio: resolve(__dirname, "cv/index.html"),
         cvprint: resolve(__dirname, "cv/print.html"),
         legal: resolve(__dirname, "legal.html"),
-        link: resolve(__dirname, "link.html"),
-        techcheck: resolve(__dirname, "tech-check.html")
+        link: resolve(__dirname, "link.html")
       }
     }
   }
