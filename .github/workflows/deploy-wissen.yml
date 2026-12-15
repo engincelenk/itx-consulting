@@ -1,0 +1,69 @@
+name: Deploy Wissen (all-inkl)
+
+# Baut das MkDocs-Wiki aus wissen/ und lädt es per FTPS in den Webspace von
+# wissen.itx-consulting.de (Subdomain auf dem All-inkl-Webspace, wie api.itx-consulting.de).
+# Passwortschutz: Basic Auth über .htaccess + .htpasswd. Die .htpasswd liegt NUR auf dem Server
+# (siehe wissen/ANLEITUNG.md) und wird nie hochgeladen oder gelöscht.
+on:
+  push:
+    branches: [main]
+    paths:
+      - wissen/**
+      - .github/workflows/deploy-wissen.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "43 3 * * *"   # täglich, damit "Meine Repos" aktuell bleibt
+
+concurrency:
+  group: deploy-wissen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: wissen/requirements.txt
+      - run: pip install -r wissen/requirements.txt
+      - name: Repo-Liste aus GitHub erzeugen
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python wissen/scripts/gen_repos.py engincelenk
+      - name: Wiki bauen
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: cd wissen && mkdocs build --strict
+      - name: .htaccess erzeugen
+        env:
+          AUTH_FILE: ${{ secrets.WISSEN_HTPASSWD_PATH }}
+        run: |
+          set -euo pipefail
+          [ -n "$AUTH_FILE" ] || { echo "::error::Secret WISSEN_HTPASSWD_PATH fehlt"; exit 1; }
+          sed "s|__AUTH_FILE__|${AUTH_FILE}|" wissen/.htaccess.template > wissen/site/.htaccess
+      - name: Per FTPS hochladen
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          WISSEN_FTP_REMOTE_DIR: ${{ secrets.WISSEN_FTP_REMOTE_DIR }}
+        run: |
+          set -euo pipefail
+          for v in FTP_HOST FTP_USER FTP_PASSWORD WISSEN_FTP_REMOTE_DIR; do
+            [ -n "${!v}" ] || { echo "::error::Secret für $v fehlt"; exit 1; }
+          done
+          sudo apt-get install -y -qq lftp >/dev/null
+          # mirror -R: lokal -> Server, löscht verwaiste Dateien, fasst .htpasswd* nie an
+          lftp -e "
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
+            set cmd:fail-exit yes;
+            open -u '$FTP_USER','$FTP_PASSWORD' '$FTP_HOST';
+            mirror -R --delete --exclude-glob '.htpasswd*' --parallel=3 wissen/site '${WISSEN_FTP_REMOTE_DIR}';
+            bye"
+          echo "Wiki hochgeladen."

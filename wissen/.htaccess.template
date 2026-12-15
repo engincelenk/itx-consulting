@@ -1,0 +1,12 @@
+# Basic Auth für das ganze Wiki. __AUTH_FILE__ ersetzt der Deploy-Workflow
+# durch den Secret WISSEN_HTPASSWD_PATH (absoluter Serverpfad der .htpasswd).
+AuthType Basic
+AuthName "ITx Wissen"
+AuthUserFile __AUTH_FILE__
+Require valid-user
+
+Header always set X-Robots-Tag "noindex, nofollow"
+Header always set Cache-Control "private, no-store"
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
