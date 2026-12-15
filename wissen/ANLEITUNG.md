@@ -7,7 +7,12 @@ GitHub → Settings → Secrets and variables → Actions → New repository sec
 
 Passwort ändern: Secret ersetzen, Workflow neu starten.
 
-## Inhalte pflegen
+## Bearbeiten im Browser
+Nach dem Login hat jeder Abschnitt einen Knopf **Bearbeiten** (Markdown mit Vorschau, Werkzeugleiste, Strg+S). **Speichern** legt einen Commit auf `main` an, der Deploy veröffentlicht die Änderung nach ca. 2 Minuten. Das Feld im Abschnitt Eingang legt Links/Notizen direkt ab. Entwürfe werden lokal im Browser zwischengespeichert.
+
+Einmalig brauchst du ein **GitHub-Token** (Settings → Developer settings → Fine-grained tokens): nur Repo `engincelenk/itx-consulting`, Berechtigung *Contents: Read and write*, möglichst kurze Laufzeit. Der Editor fragt beim ersten Speichern danach und speichert es nur im Browser (localStorage von itx-consulting.de). „GitHub-Token entfernen" steht in der Seitenleiste.
+
+## Inhalte pflegen (alternativ im Repo)
 Markdown-Dateien in `wissen/src/content/` bearbeiten. Neue Datei: in `wissen/build.mjs` unter `order` eintragen. Lokal testen: `cd wissen && npm ci && npm run build`, Ergebnis `out/index.html` (unverschlüsselt, nur lokal).
 
 ## Grenzen
