@@ -8,11 +8,10 @@ Private Wissensablage: gute Git-Repos, IT-Infos und eine Übersicht über alles,
 - [Meine Repos](meine-repos.md): automatisch aus GitHub erzeugt
 - [Eingang](eingang.md): schnell einen Link ablegen, später einsortieren
 
-!!! warning "Keine Kundendaten"
-    Der Quelltext dieses Wikis liegt in einem öffentlichen GitHub-Repository. Nur das Ausgelieferte ist passwortgeschützt. Hier gehören keine Kundendaten, Zugangsdaten oder Vertrauliches hinein.
+**Keine Kundendaten, keine Zugangsdaten.** Der Quelltext dieser Seite liegt in einem öffentlichen GitHub-Repository, nur die ausgelieferte Seite ist verschlüsselt.
 
 ## So kommt etwas ins Wiki
 
-1. Markdown-Datei unter `wissen/docs/` anlegen oder ergänzen (auch direkt im GitHub-Editor).
-2. Auf `main` mergen. Der Workflow baut das Wiki und lädt es hoch.
-3. Ein Link, der noch nicht einsortiert ist, kommt zuerst in den [Eingang](eingang.md).
+1. Markdown-Datei unter `wissen/src/content/` ergänzen (auch im GitHub-Editor). Eine neue Datei zusätzlich in `wissen/build.mjs` unter `order` eintragen.
+2. Auf `main` mergen. Der Pages-Workflow baut, verschlüsselt und veröffentlicht.
+3. Noch nicht einsortierte Links zuerst in den [Eingang](eingang.md).
