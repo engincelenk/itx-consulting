@@ -55,6 +55,24 @@ jobs:
           mkdir -p dist/cofon
           cp ext/cofon/web/demo/index.html ext/cofon/web/demo/bundle.json dist/cofon/
           rm -f dist/gr/CNAME
+      # Wissens-Wiki unter /wissen/: eine Seite, mit StaticCrypt (AES) verschlüsselt.
+      # Das Passwort steht nur im Secret WISSEN_PASSWORD. Fehlt es, bricht der Build ab,
+      # damit nie eine unverschlüsselte Seite online geht.
+      - name: Wissen bauen und verschlüsseln
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.WISSEN_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+        working-directory: wissen
+        run: |
+          set -euo pipefail
+          [ "${#STATICRYPT_PASSWORD}" -ge 12 ] || { echo "::error::Secret WISSEN_PASSWORD fehlt oder ist kürzer als 12 Zeichen"; exit 1; }
+          npm ci
+          npm run build
+          npx staticrypt out/index.html -d out/enc --short \
+            --template-title "ITx Wissen" --template-instructions "Zugang nur für den Betreiber." --template-button "Öffnen"
+          grep -q "Kundendaten" out/enc/index.html && { echo "::error::Klartext in verschlüsselter Seite"; exit 1; }
+          mkdir -p ../dist/wissen
+          cp out/enc/index.html ../dist/wissen/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

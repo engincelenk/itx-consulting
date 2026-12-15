@@ -1,0 +1,7 @@
+{
+  "name": "wissen",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "marked": "^15.0.0", "staticrypt": "^3.5.3" }
+}
