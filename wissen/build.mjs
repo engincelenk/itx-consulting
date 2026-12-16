@@ -9,8 +9,9 @@ const REPO = "engincelenk/itx-consulting", BRANCH = "main";
 const marked_umd = readFileSync("node_modules/marked/lib/marked.umd.js", "utf8");
 const editor = readFileSync("editor.js", "utf8");
 const order = [
-  "index", "git-repos/index", "git-repos/devops", "git-repos/security", "git-repos/ki", "git-repos/interessante",
-  "it-wissen/index", "it-wissen/git", "it-wissen/linux", "projekte", "meine-repos", "eingang",
+  "index", "git-repos/index", "git-repos/buero", "git-repos/ki", "git-repos/security", "git-repos/ki-security",
+  "git-repos/devops", "git-repos/video-animation",
+  "it-wissen/index", "it-wissen/ki-agenten", "it-wissen/git", "it-wissen/linux", "web-tools", "projekte", "meine-repos", "eingang",
 ];
 const idOf = p => p.replace(/\/index$/, "").replace(/\//g, "-");
 const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -54,7 +55,11 @@ for (const p of order) {
     const a = [...ids].find(i => i === idOf(t) || i.endsWith("-" + idOf(t)) || idOf(t).endsWith(i));
     return a ? `](#${a})` : m;
   });
-  const html = marked.parse(md);
+  // Bilder aus src/content/img als data:-URI einbetten (die Seite ist eine einzelne verschlüsselte Datei)
+  const html = marked.parse(md).replace(/src="img\/([\w.-]+)"/g, (m, f) => {
+    const mime = f.endsWith(".png") ? "image/png" : "image/jpeg";
+    return `src="data:${mime};base64,${readFileSync(`src/content/img/${f}`).toString("base64")}"`;
+  });
   const title = (md.match(/^# (.+)$/m) || [, p])[1];
   const id = idOf(p);
   const editable = p !== "meine-repos";
