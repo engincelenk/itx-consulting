@@ -9,7 +9,7 @@ const REPO = "engincelenk/itx-consulting", BRANCH = "main";
 const marked_umd = readFileSync("node_modules/marked/lib/marked.umd.js", "utf8");
 const editor = readFileSync("editor.js", "utf8");
 const order = [
-  "index", "git-repos/index", "git-repos/devops", "git-repos/security", "git-repos/ki",
+  "index", "git-repos/index", "git-repos/devops", "git-repos/security", "git-repos/ki", "git-repos/interessante",
   "it-wissen/index", "it-wissen/git", "it-wissen/linux", "projekte", "meine-repos", "eingang",
 ];
 const idOf = p => p.replace(/\/index$/, "").replace(/\//g, "-");
