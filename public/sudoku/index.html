@@ -48,12 +48,17 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .greet{font-size:13px;color:var(--muted);letter-spacing:.02em}
 h1{font-family:var(--serif);font-weight:normal;font-size:27px;margin:2px 0 0;line-height:1.05}
 h1 span{color:var(--accent);font-style:italic}
-.iconbtn{border:0;background:var(--panel);color:var(--ink);width:42px;height:42px;border-radius:12px;box-shadow:var(--shadow);font-size:18px;display:grid;place-items:center;cursor:pointer}
+.hicons{display:flex;gap:8px}
+.iconbtn{border:2px solid var(--accent);background:transparent;color:var(--accent);width:40px;height:40px;border-radius:50%;font-size:16px;font-weight:700;display:grid;place-items:center;cursor:pointer;padding:0}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:14px;padding:4px;box-shadow:var(--shadow)}
 .levels button{border:0;background:transparent;color:var(--muted);font:600 15px var(--sans);padding:8px 0;border-radius:10px;cursor:pointer}
 .levels button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.stats{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:0 4px}
-.stats b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;color:var(--muted);padding:0 4px}
+.stats span{display:flex;flex-direction:column;gap:1px}
+.stats span:nth-child(2){text-align:center}
+.stats span:nth-child(3){text-align:right}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;font-size:17px}
+.stats b.warn{color:var(--wrong)}
 .board-wrap{position:relative;width:min(100%,max(220px,calc(100dvh - 355px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))));margin:0 auto}
 .board{
   display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;width:100%;
@@ -87,11 +92,11 @@ h1 span{color:var(--accent);font-style:italic}
 .tool:disabled{opacity:.4}
 .pad{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
 .num{
-  border:0;background:var(--panel);color:var(--accent);border-radius:12px;box-shadow:var(--shadow);
-  font:600 clamp(22px,6.5vw,28px) var(--sans);padding:7px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px
+  border:0;background:transparent;color:var(--accent);border-radius:12px;
+  font:500 clamp(30px,9vw,40px) var(--sans);padding:4px 0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1
 }
-.num small{font-size:10px;color:var(--muted);font-weight:500}
-.num:active{transform:scale(.94)}
+.num small{font-size:10px;margin-top:3px;color:var(--muted);font-weight:500}
+.num:active{background:var(--accent-soft)}
 .num.done{visibility:hidden}
 .note-mode .num{color:var(--muted)}
 footer{text-align:center;font-size:12px;color:var(--muted);margin-top:2px}
@@ -120,7 +125,7 @@ canvas#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
       <div class="greet" id="greet">Hallo Kübra</div>
       <h1>Sudoku für <span>Kübra</span></h1>
     </div>
-    <button class="iconbtn" id="pauseBtn" aria-label="Pause">❚❚</button>
+    <div class="hicons"><button class="iconbtn" id="restartBtn" aria-label="Von vorn">↻</button><button class="iconbtn" id="pauseBtn" aria-label="Pause">❚❚</button></div>
   </header>
 
   <div class="levels" role="group" aria-label="Schwierigkeit">
@@ -130,9 +135,9 @@ canvas#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
   </div>
 
   <div class="stats">
-    <span>Fehler <b id="mistakes">0</b></span>
-    <span>Bestzeit <b id="best">–</b></span>
-    <span>Zeit <b id="time">0:00</b></span>
+    <span>Punktzahl<b id="score">0</b></span>
+    <span>Fehler<b id="mistakes">0/3</b></span>
+    <span>Zeit<b id="time">0:00</b></span>
   </div>
 
   <div class="board-wrap" id="boardWrap">
@@ -159,11 +164,22 @@ canvas#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
   <div id="recordWrap"></div>
   <div class="result">
     <div><b id="winTime">0:00</b>Zeit</div>
+    <div><b id="winScore">0</b>Punkte</div>
     <div><b id="winMistakes">0</b>Fehler</div>
     <div><b id="winLevel">Leicht</b>Stufe</div>
   </div>
   <button class="btn primary" id="againBtn">Noch eins</button>
   <div class="choose" id="chooseWrap" hidden></div>
+</dialog>
+
+<dialog id="loseDlg">
+  <h2>Oh nein, <em>Kübra</em></h2>
+  <p>Das waren drei Fehler. Kein Problem, das passiert den Besten.</p>
+  <div class="choose">
+    <button class="btn primary" id="secondBtn">Zweite Chance</button>
+    <button class="btn" id="loseRestartBtn">Dieses Rätsel von vorn</button>
+    <button class="btn" id="loseNewBtn">Neues Rätsel</button>
+  </div>
 </dialog>
 
 <dialog id="newDlg">
@@ -195,6 +211,8 @@ const WIN_LINES = [
   `${NAME} 1, Sudoku 0.`
 ];
 const STORE = "kuebra-sudoku-v1";
+const MAX_MISTAKES = 3;
+const POINTS = { leicht: 50, mittel: 80, schwer: 120 };
 
 /* ---------- Generator ---------- */
 const ROW = i => (i / 9) | 0, COL = i => i % 9, BOX = i => ((ROW(i) / 3) | 0) * 3 + ((COL(i) / 3) | 0);
@@ -270,7 +288,7 @@ function save() { try { store.game = S; localStorage.setItem(STORE, JSON.stringi
 function newGame(level) {
   const { puzzle, solution } = generate(level);
   S = { level, puzzle, solution, values: puzzle.slice(), notes: Array.from({ length: 81 }, () => []),
-        mistakes: 0, hints: LEVELS[level].hints, seconds: 0, history: [], done: false };
+        mistakes: 0, hints: LEVELS[level].hints, seconds: 0, history: [], done: false, score: 0, second: false };
   store.level = level;
   sel = -1; noteMode = false; setPaused(false);
   save(); render(); startTimer();
@@ -327,10 +345,10 @@ function render() {
     nums[n - 1].querySelector("small").textContent = left;
   }
   document.querySelectorAll(".levels button").forEach(b => b.setAttribute("aria-pressed", b.dataset.level === S.level));
-  $("mistakes").textContent = S.mistakes;
+  $("mistakes").textContent = `${S.mistakes}/${MAX_MISTAKES}`;
+  $("mistakes").classList.toggle("warn", S.mistakes >= MAX_MISTAKES - 1);
+  $("score").textContent = (S.score || 0).toLocaleString("de-DE");
   $("time").textContent = fmt(S.seconds);
-  const best = store.best?.[S.level];
-  $("best").textContent = best ? fmt(best) : "–";
   $("hintCount").textContent = S.hints;
   $("hintBtn").disabled = S.hints <= 0;
   $("undoBtn").disabled = !S.history.length;
@@ -343,7 +361,7 @@ function select(i) { sel = i; render(); }
 function pushHistory(i) { S.history.push({ i, v: S.values[i], n: S.notes[i].slice() }); if (S.history.length > 200) S.history.shift(); }
 
 function input(v) {
-  if (S.done || paused || sel < 0 || S.puzzle[sel]) return;
+  if (S.done || paused || sel < 0 || S.puzzle[sel] || S.mistakes >= MAX_MISTAKES) return;
   if (noteMode) {
     if (S.values[sel]) return;
     pushHistory(sel);
@@ -353,9 +371,13 @@ function input(v) {
     if (S.values[sel] === v) return;
     pushHistory(sel);
     S.values[sel] = v; S.notes[sel] = [];
-    if (v !== S.solution[sel]) { S.mistakes++; vibrate(60); }
+    if (v !== S.solution[sel]) {
+      S.mistakes++; vibrate(60);
+      if (S.mistakes >= MAX_MISTAKES) { after(); return lose(); }
+    }
     else {
       cells[sel].dataset.pop = "1";
+      award(sel);
       for (const p of PEERS[sel]) { const k = S.notes[p].indexOf(v); if (k >= 0) S.notes[p].splice(k, 1); }
     }
   }
@@ -389,6 +411,26 @@ function hint() {
   for (const p of PEERS[i]) { const k = S.notes[p].indexOf(S.solution[i]); if (k >= 0) S.notes[p].splice(k, 1); }
   after();
 }
+/* Punkte: pro richtiger Zahl, Bonus für fertige Zeile/Spalte/Block, weniger je länger es dauert */
+function award(i) {
+  const base = POINTS[S.level], speed = Math.max(0.5, 1 - S.seconds / 3600);
+  let pts = base * speed;
+  const ok = k => S.values[k] === S.solution[k];
+  const units = [[...Array(9).keys()].map(c => ROW(i) * 9 + c), [...Array(9).keys()].map(r => r * 9 + COL(i)),
+    [...Array(81).keys()].filter(k => BOX(k) === BOX(i))];
+  for (const u of units) if (u.every(ok)) pts += base * 2;
+  S.score = (S.score || 0) + Math.round(pts / 5) * 5;
+}
+function lose() {
+  setPaused(false);
+  $("secondBtn").hidden = !!S.second;
+  setTimeout(() => $("loseDlg").showModal(), 300);
+}
+function restart() {
+  S.values = S.puzzle.slice(); S.notes = Array.from({ length: 81 }, () => []);
+  S.mistakes = 0; S.hints = LEVELS[S.level].hints; S.seconds = 0; S.history = []; S.done = false; S.score = 0; S.second = false;
+  sel = -1; setPaused(false); save(); render(); startTimer();
+}
 function cands(i) { const used = new Set(PEERS[i].map(p => S.values[p])); let n = 0; for (let v = 1; v <= 9; v++) if (!used.has(v)) n++; return n; }
 
 function after() {
@@ -402,7 +444,7 @@ function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch
 function startTimer() {
   clearInterval(tick);
   tick = setInterval(() => {
-    if (paused || S.done || document.hidden) return;
+    if (paused || S.done || document.hidden || S.mistakes >= MAX_MISTAKES) return;
     S.seconds++; $("time").textContent = fmt(S.seconds);
     if (S.seconds % 5 === 0) save();
   }, 1000);
@@ -418,15 +460,17 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) save(
 /* ---------- Sieg ---------- */
 function win() {
   S.done = true; clearInterval(tick);
-  store.best = store.best || {};
-  const prev = store.best[S.level], record = !prev || S.seconds < prev;
-  if (record) store.best[S.level] = S.seconds;
+  store.bestScore = store.bestScore || {};
+  S.score = (S.score || 0) + POINTS[S.level] * 10 * Math.max(0, MAX_MISTAKES - S.mistakes);
+  const prev = store.bestScore[S.level], record = !prev || S.score > prev;
+  if (record) store.bestScore[S.level] = S.score;
   store.solved = (store.solved || 0) + 1;
   save();
   $("winMsg").textContent = WIN_LINES[Math.random() * WIN_LINES.length | 0] + (store.solved > 1 ? ` Das war dein ${store.solved}. gelöstes Sudoku.` : "");
-  $("recordWrap").innerHTML = record && prev ? `<span class="record">Neue Bestzeit ✨</span>` : "";
+  $("recordWrap").innerHTML = record && prev ? `<span class="record">Neuer Rekord ✨</span>` : prev ? `<span class="record" style="background:transparent;color:var(--muted)">Rekord ${prev.toLocaleString("de-DE")}</span>` : "";
   $("winTime").textContent = fmt(S.seconds);
   $("winMistakes").textContent = S.mistakes;
+  $("winScore").textContent = S.score.toLocaleString("de-DE");
   $("winLevel").textContent = LEVELS[S.level].label;
   sel = -1; render();
   vibrate([40, 60, 40]);
@@ -462,6 +506,12 @@ $("undoBtn").onclick = undo;
 $("eraseBtn").onclick = erase;
 $("hintBtn").onclick = hint;
 $("noteBtn").onclick = () => { noteMode = !noteMode; render(); };
+$("restartBtn").onclick = () => { if (S.values.some((v, i) => v && !S.puzzle[i]) && !confirmRestart()) return; restart(); };
+function confirmRestart() { return window.confirm("Dieses Rätsel von vorn beginnen?"); }
+$("secondBtn").onclick = () => { S.second = true; S.mistakes = MAX_MISTAKES - 1; $("loseDlg").close(); save(); render(); };
+$("loseRestartBtn").onclick = () => { $("loseDlg").close(); restart(); };
+$("loseNewBtn").onclick = () => { $("loseDlg").close(); newGame(S.level); };
+$("loseDlg").addEventListener("cancel", e => e.preventDefault());
 $("pauseBtn").onclick = () => { if (!S.done) setPaused(!paused); };
 $("newBtn").onclick = e => { e.preventDefault(); $("newDlg").showModal(); };
 document.querySelectorAll(".levels button").forEach(b => b.onclick = () => {
@@ -489,6 +539,7 @@ document.addEventListener("keydown", e => {
 greet();
 if (store.game && store.game.solution && !store.game.done) {
   S = store.game; render(); startTimer();
+  if (S.mistakes >= MAX_MISTAKES) lose();
 } else {
   newGame(store.level || "leicht");
 }
