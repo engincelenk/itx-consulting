@@ -59,10 +59,10 @@ h1 span{color:var(--accent);font-style:italic}
 .stats b.warn{color:var(--wrong)}
 .board-wrap{position:relative;width:100%}
 .board{
-  display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;width:100%;
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;width:100%;height:auto;
   background:var(--panel);border:2.5px solid var(--line-strong);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)
 }
-.cell{
+.cell{min-height:0;min-width:0;
   position:relative;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   font-size:clamp(26px,8.6vw,44px);font-family:var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;color:var(--user);
   transition:background-color .12s
