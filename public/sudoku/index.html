@@ -476,20 +476,27 @@ const unitsOf = i => [
   [...Array(9).keys()].map(r => r * 9 + COL(i)),
   [...Array(81).keys()].filter(k => BOX(k) === BOX(i))
 ];
-/* Alle 9 Stellen einer Zahl richtig: Textnachricht (einmal je Zahl und Spiel) */
-function digitDone(v) {
-  S.digits = S.digits || {};
-  if (S.digits[v] || S.values.filter((x, k) => x === v && S.solution[k] === v).length < 9) return;
-  if (S.values.every((x, k) => x === S.solution[k])) return; // Sieg-Dialog übernimmt
-  S.digits[v] = true;
+/* Textnachricht „Mesajı alıyorum“: bei kompletter Zahl (einmal je Zahl) und nach jeder 7. richtigen Zahl */
+function showMessage(delay = 700) {
   setTimeout(() => {
-    if (S.done) return;
+    if (S.done || S.mistakes >= MAX_MISTAKES || document.querySelector("dialog[open]")) return;
     const wrap = $("boardWrap"), h = document.createElement("div");
     h.className = "him-pop msg"; h.style.left = "50%"; h.style.top = "50%";
     h.innerHTML = 'Mesajı alıyorum <span class="emo">🫶🏽</span>';
     wrap.appendChild(h); setTimeout(() => h.remove(), 2700);
     vibrate(20);
-  }, 700);
+  }, delay);
+}
+function digitDone(v) {
+  S.digits = S.digits || {};
+  S.correct = (S.correct || 0) + 1;
+  if (S.values.every((x, k) => x === S.solution[k])) return; // Sieg-Dialog übernimmt
+  if (!S.digits[v] && S.values.filter((x, k) => x === v && S.solution[k] === v).length >= 9) {
+    S.digits[v] = true; return showMessage();
+  }
+  // alle 7 richtigen Zahlen, aber nicht über eine laufende Animation hinweg
+  if (S.correct % 7 === 0 && !document.querySelector("#boardWrap .him-pop, #boardWrap .love-pop")) showMessage(1100);
+  else if (S.correct % 7 === 0) S.correct--; // beim nächsten richtigen Feld erneut versuchen
 }
 function celebrate(i) {
   if (S.values.every((v, k) => v === S.solution[k])) return; // ganzes Rätsel: großer Jubel kommt separat
