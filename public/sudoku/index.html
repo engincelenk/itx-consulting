@@ -77,6 +77,21 @@ h1 span{color:var(--accent);font-style:italic}
 .cell.wrong{color:var(--wrong);background:var(--wrong-bg)}
 .cell.pop{animation:pop .35s ease}
 @keyframes pop{40%{transform:scale(1.18)}}
+.cell.glow{animation:glow 1.1s ease-out}
+@keyframes glow{0%{background:var(--peer)}25%{background:#F7B6C6}100%{}}
+@media (prefers-color-scheme: dark){@keyframes glow{0%{}25%{background:#7A3346}100%{}}}
+.love-pop{position:absolute;pointer-events:none;z-index:3;font-size:clamp(70px,24vw,120px);line-height:1;color:#E0245E;
+  transform:translate(-50%,-50%) scale(0);text-shadow:0 6px 24px rgba(224,36,94,.45);animation:lovepop 1.5s cubic-bezier(.2,.8,.3,1) forwards}
+.love-pop.small{font-size:clamp(44px,14vw,72px)}
+@keyframes lovepop{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg);opacity:0}
+  22%{transform:translate(-50%,-50%) scale(1.25) rotate(6deg);opacity:1}
+  38%{transform:translate(-50%,-50%) scale(.95) rotate(0)}
+  52%{transform:translate(-50%,-50%) scale(1.08)}
+  70%{transform:translate(-50%,-60%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-110%) scale(.85);opacity:0}}
+.love-spark{position:absolute;pointer-events:none;z-index:3;color:#F06C8F;font-size:18px;transform:translate(-50%,-50%);animation:spark 1s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1)}}
 .notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font-size:clamp(10px,3vw,15px);color:var(--muted);font-weight:500}
 .notes span{display:grid;place-items:center}
 .paused{position:absolute;inset:0;display:none;place-items:center;background:var(--panel);border-radius:10px;font-family:var(--serif);font-size:22px;color:var(--muted);text-align:center;padding:20px}
@@ -328,6 +343,7 @@ function render() {
     }
     if (val && !S.puzzle[i] && val !== S.solution[i]) cls.push("wrong");
     if (c.dataset.pop === "1") { cls.push("pop"); c.dataset.pop = ""; }
+    if (c.dataset.glow === "1") cls.push("glow");
     c.className = cls.join(" ");
     if (val) c.textContent = val;
     else if (S.notes[i].length) c.innerHTML = `<div class="notes">${[1,2,3,4,5,6,7,8,9].map(n => `<span>${S.notes[i].includes(n) ? n : ""}</span>`).join("")}</div>`;
@@ -403,10 +419,49 @@ function hint() {
   }
   pushHistory(i); S.hints--; sel = i;
   S.values[i] = S.solution[i]; S.notes[i] = []; cells[i].dataset.pop = "1";
+  celebrate(i);
   for (const p of PEERS[i]) { const k = S.notes[p].indexOf(S.solution[i]); if (k >= 0) S.notes[p].splice(k, 1); }
   after();
 }
 /* Punkte: pro richtiger Zahl, Bonus für fertige Zeile/Spalte/Block, weniger je länger es dauert */
+/* Herz, sobald eine Zeile, Spalte oder ein Block komplett richtig ist */
+const unitsOf = i => [
+  [...Array(9).keys()].map(c => ROW(i) * 9 + c),
+  [...Array(9).keys()].map(r => r * 9 + COL(i)),
+  [...Array(81).keys()].filter(k => BOX(k) === BOX(i))
+];
+function celebrate(i) {
+  const done = unitsOf(i).filter(u => u.every(k => S.values[k] === S.solution[k]));
+  if (!done.length || S.values.every((v, k) => v === S.solution[k])) return; // ganzes Rätsel: großer Jubel kommt separat
+  const all = new Set(done.flat());
+  for (const k of all) {
+    const c = cells[k]; c.dataset.glow = "1";
+    clearTimeout(c._glowT); c._glowT = setTimeout(() => { c.dataset.glow = ""; c.classList.remove("glow"); }, 1150);
+  }
+  const wrap = $("boardWrap"), bw = board.getBoundingClientRect(), ww = wrap.getBoundingClientRect();
+  const cellRect = k => cells[k].getBoundingClientRect();
+  // Herz in die Mitte des fertigen Bereichs (bei mehreren: Mitte der zuletzt gesetzten Zelle)
+  let cx, cy;
+  if (done.length === 1) {
+    const rs = done[0].map(cellRect);
+    cx = (Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2;
+    cy = (Math.min(...rs.map(r => r.top)) + Math.max(...rs.map(r => r.bottom))) / 2;
+  } else { const r = cellRect(i); cx = (r.left + r.right) / 2; cy = (r.top + r.bottom) / 2; }
+  cx -= ww.left; cy -= ww.top;
+  const h = document.createElement("div");
+  h.className = "love-pop" + (done.length === 1 && done[0] !== unitsOf(i)[2] ? " small" : "");
+  h.textContent = "♥"; h.style.left = cx + "px"; h.style.top = cy + "px";
+  wrap.appendChild(h); setTimeout(() => h.remove(), 1600);
+  for (let n = 0; n < 8 * done.length; n++) {
+    const sp = document.createElement("div"), a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+    sp.className = "love-spark"; sp.textContent = Math.random() < .5 ? "♥" : "✦";
+    sp.style.left = cx + "px"; sp.style.top = cy + "px";
+    sp.style.setProperty("--dx", Math.cos(a) * d + "px"); sp.style.setProperty("--dy", Math.sin(a) * d + "px");
+    sp.style.animationDelay = (.1 + Math.random() * .15) + "s";
+    wrap.appendChild(sp); setTimeout(() => sp.remove(), 1300);
+  }
+  vibrate(25);
+}
 function award(i) {
   const base = POINTS[S.level], speed = Math.max(0.5, 1 - S.seconds / 3600);
   let pts = base * speed;
@@ -414,6 +469,7 @@ function award(i) {
   const units = [[...Array(9).keys()].map(c => ROW(i) * 9 + c), [...Array(9).keys()].map(r => r * 9 + COL(i)),
     [...Array(81).keys()].filter(k => BOX(k) === BOX(i))];
   for (const u of units) if (u.every(ok)) pts += base * 2;
+  celebrate(i);
   S.score = (S.score || 0) + Math.round(pts / 5) * 5;
 }
 function lose() {
