@@ -41,6 +41,7 @@ Static pages that live in this repository under `public/<name>/` (copied as they
 |---|---|---|
 | `/multiagent/` | `public/multiagent/` | Structure of the Cloudflare multi-agent platform |
 | `/ai-training/` | `public/ai-training/` | Use case "AI voice assistant for phones, any trade" with a documents section (example docs in `public/ai-training/beispiele/`) and Google Drive plan (not built), then learning path through `03-router`, `01-rag`, `02-agents` with exercises and progress ticks (stored only in the visitor's browser); Geist fonts copied into `fonts/` |
+| `/sudoku/` | `public/sudoku/` | Persönliches Sudoku für Kübra, mobil optimiert: drei Stufen (Leicht/Mittel/Schwer), Notizen, Tipps, Rückgängig, Bestzeiten; Spielstand nur im Browser gespeichert, eine Datei ohne externe Abhängigkeiten |
 
 ## Edit content
 - `src/data/profile.js` – person, journey, expertise, case studies, values, CV focuses
