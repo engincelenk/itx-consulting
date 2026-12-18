@@ -88,6 +88,9 @@ h1 span{color:var(--accent);font-style:italic}
   text-shadow:0 8px 24px rgba(211,18,63,.45);
   transform:translate(-50%,-50%) scale(0);animation:himpop 1.9s cubic-bezier(.2,.8,.3,1) forwards}
 .him-pop.vertical{--rot:-90deg}
+.him-pop.msg{font-size:clamp(30px,9.5vw,52px);letter-spacing:.02em;-webkit-text-stroke:5px #fff;white-space:nowrap;
+  animation-duration:2.6s}
+.him-pop.msg .emo{-webkit-text-stroke:0;font-style:normal}
 @keyframes himpop{
   0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.2);letter-spacing:.6em}
   20%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.2);letter-spacing:.06em}
@@ -420,6 +423,7 @@ function input(v) {
       if (S.streak === 8) sticker("vollgas");
       const open = S.puzzle.filter(v => !v).length, right = S.values.filter((v, k) => !S.puzzle[k] && v === S.solution[k]).length;
       if (right >= open / 2 && right < open) sticker("lachen");
+      digitDone(v);
       for (const p of PEERS[sel]) { const k = S.notes[p].indexOf(v); if (k >= 0) S.notes[p].splice(k, 1); }
     }
   }
@@ -451,6 +455,7 @@ function hint() {
   pushHistory(i); S.hints--; sel = i;
   S.values[i] = S.solution[i]; S.notes[i] = []; cells[i].dataset.pop = "1";
   celebrate(i);
+  digitDone(S.solution[i]);
   for (const p of PEERS[i]) { const k = S.notes[p].indexOf(S.solution[i]); if (k >= 0) S.notes[p].splice(k, 1); }
   after();
 }
@@ -461,6 +466,21 @@ const unitsOf = i => [
   [...Array(9).keys()].map(r => r * 9 + COL(i)),
   [...Array(81).keys()].filter(k => BOX(k) === BOX(i))
 ];
+/* Alle 9 Stellen einer Zahl richtig: Textnachricht (einmal je Zahl und Spiel) */
+function digitDone(v) {
+  S.digits = S.digits || {};
+  if (S.digits[v] || S.values.filter((x, k) => x === v && S.solution[k] === v).length < 9) return;
+  if (S.values.every((x, k) => x === S.solution[k])) return; // Sieg-Dialog übernimmt
+  S.digits[v] = true;
+  setTimeout(() => {
+    if (S.done) return;
+    const wrap = $("boardWrap"), h = document.createElement("div");
+    h.className = "him-pop msg"; h.style.left = "50%"; h.style.top = "50%";
+    h.innerHTML = 'Mesajı alıyorum <span class="emo">🫶🏽</span>';
+    wrap.appendChild(h); setTimeout(() => h.remove(), 2700);
+    vibrate(20);
+  }, 700);
+}
 function celebrate(i) {
   if (S.values.every((v, k) => v === S.solution[k])) return; // ganzes Rätsel: großer Jubel kommt separat
   const [row, col, box] = unitsOf(i), ok = u => u.every(k => S.values[k] === S.solution[k]);
