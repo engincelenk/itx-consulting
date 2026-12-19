@@ -94,7 +94,7 @@ h1 span{color:var(--accent);font-style:italic}
 .love-pop{position:absolute;pointer-events:none;z-index:3;font-size:clamp(70px,24vw,120px);line-height:1;color:#E0245E;
   transform:translate(-50%,-50%) scale(0);text-shadow:0 6px 24px rgba(224,36,94,.45);animation:lovepop 1.5s cubic-bezier(.2,.8,.3,1) forwards}
 .him-pop{position:absolute;pointer-events:none;z-index:4;font-family:var(--serif);font-style:italic;font-weight:bold;
-  font-size:clamp(54px,17vw,92px);letter-spacing:.06em;line-height:1;color:#E0245E;opacity:0;-webkit-text-stroke:6px #fff;paint-order:stroke fill;
+  font-size:clamp(54px,17vw,92px);letter-spacing:.06em;white-space:nowrap;line-height:1;color:#E0245E;opacity:0;-webkit-text-stroke:6px #fff;paint-order:stroke fill;
   text-shadow:0 8px 24px rgba(211,18,63,.45);
   transform:translate(-50%,-50%) scale(0);animation:himpop 1.9s cubic-bezier(.2,.8,.3,1) forwards}
 .him-pop.vertical{--rot:-90deg}
@@ -102,8 +102,8 @@ h1 span{color:var(--accent);font-style:italic}
   animation-duration:2.6s}
 .him-pop.msg .emo{-webkit-text-stroke:0;font-style:normal}
 @keyframes himpop{
-  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.2);letter-spacing:.6em}
-  20%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.2);letter-spacing:.06em}
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.2)}
+  20%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.2)}
   32%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(.95)}
   44%{transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1.05)}
   75%{opacity:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(1)}
@@ -159,7 +159,7 @@ dialog::backdrop{background:rgba(30,15,20,.45)}
 dialog h2{font-family:var(--serif);font-weight:normal;font-size:28px;margin:0 0 6px}
 dialog h2 em{color:var(--accent)}
 dialog p{color:var(--muted);margin:6px 0;line-height:1.45}
-.result{display:flex;justify-content:center;gap:22px;margin:16px 0 18px}
+.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:16px 0 18px}
 .result div{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
 .result b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
 .btn{border:0;border-radius:12px;padding:13px 16px;font:600 15px var(--sans);cursor:pointer;width:100%}
@@ -477,13 +477,27 @@ const unitsOf = i => [
   [...Array(81).keys()].filter(k => BOX(k) === BOX(i))
 ];
 /* Textnachricht „Mesajı alıyorum“: bei kompletter Zahl (einmal je Zahl) und nach jeder 7. richtigen Zahl */
+/* Pop-Texte immer komplett im Spielfeld: Schrift passend verkleinern und Mittelpunkt vom Rand fernhalten */
+function placePop(h, x, y, peak = 1.2) {
+  const wrap = $("boardWrap"), rot = h.classList.contains("vertical");
+  h.style.left = "0px"; h.style.top = "0px"; wrap.appendChild(h);
+  const maxW = wrap.clientWidth - 16;
+  const fs = parseFloat(getComputedStyle(h).fontSize);
+  const need = Math.max(h.offsetWidth, h.offsetHeight) * peak;
+  if (need > maxW) h.style.fontSize = Math.floor(fs * maxW / need) + "px";
+  const hx = (rot ? h.offsetHeight : h.offsetWidth) * peak / 2 + 8, hy = (rot ? h.offsetWidth : h.offsetHeight) * peak / 2 + 8;
+  const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  h.style.left = cl(x, hx, wrap.clientWidth - hx) + "px";
+  h.style.top = cl(y, hy, wrap.clientHeight - hy) + "px";
+}
 function showMessage(delay = 700) {
   setTimeout(() => {
     if (S.done || S.mistakes >= MAX_MISTAKES || document.querySelector("dialog[open]")) return;
     const wrap = $("boardWrap"), h = document.createElement("div");
-    h.className = "him-pop msg"; h.style.left = "50%"; h.style.top = "50%";
+    h.className = "him-pop msg";
     h.innerHTML = 'Mesajı alıyorum <span class="emo">🫶🏽</span>';
-    wrap.appendChild(h); setTimeout(() => h.remove(), 2700);
+    placePop(h, wrap.clientWidth / 2, wrap.clientHeight / 2);
+    setTimeout(() => h.remove(), 2700);
     vibrate(20);
   }, delay);
 }
@@ -532,9 +546,10 @@ function celebrate(i) {
   vibrate(25);
   function pop(cls, txt, x, y, ms, delay = 0) {
     const h = document.createElement("div");
-    h.className = cls; h.textContent = txt; h.style.left = x + "px"; h.style.top = y + "px";
+    h.className = cls; h.textContent = txt;
     h.style.animationDelay = delay + "s";
-    wrap.appendChild(h); setTimeout(() => h.remove(), ms + delay * 1000);
+    placePop(h, x, y, cls.includes("love-pop") ? 1.25 : 1.2);
+    setTimeout(() => h.remove(), ms + delay * 1000);
   }
   function sparks(x, y, count, delay = 0) {
     for (let n = 0; n < count; n++) {
