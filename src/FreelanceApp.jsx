@@ -96,7 +96,7 @@ function Page() {
             </div>
             <h3 className="label mt-12">{T.expTitle}</h3>
             <div className="mt-4">
-<LogoWall cols="lg:grid-cols-8" />
+<LogoWall flat cols="lg:grid-cols-8" />
             </div>
           </div>
         </section>
