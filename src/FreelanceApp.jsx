@@ -87,12 +87,21 @@ function Page() {
         <section id="about" className="section">
           <div className="wrap">
             <SectionHead no="02" kicker={T.aboutKicker} title={T.aboutTitle} />
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-12">
-              <div className="flex items-center gap-4 lg:items-start">
-                <img src="/engin.jpg" alt={person.name} width="96" height="96" loading="lazy" className="h-20 w-20 flex-none rounded-2xl object-cover sm:h-24 sm:w-24" />
-                <p className="text-xl font-semibold tracking-tight">{person.name}, {person.degree}</p>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="panel relative flex flex-col justify-between gap-8 overflow-hidden p-6 sm:p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-signal/15 blur-3xl" />
+                <span aria-hidden="true" className="relative grid h-16 w-16 place-items-center rounded-2xl border border-signal/50 bg-signal/10 font-mono text-xl font-semibold text-signal">{person.initials}</span>
+                <div className="relative">
+                  <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{person.name}</p>
+                  <p className="mt-1 text-mist">{person.degree} · {L(person.location)}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {person.roles.map(r => { const x = L(r); return <li key={x} className="rounded-full border border-white/10 px-3 py-1 text-sm text-snow/85">{x}</li>; })}
+                  </ul>
+                </div>
               </div>
-              <p className="text-lg leading-relaxed text-snow/90">{T.aboutText}</p>
+              <div className="panel flex items-center border-l-2 border-l-signal p-6 sm:p-8">
+                <p className="text-lg leading-relaxed text-snow/90 sm:text-xl">{T.aboutText}</p>
+              </div>
             </div>
             <h3 className="label mt-12">{T.expTitle}</h3>
             <div className="mt-4">
