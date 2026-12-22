@@ -12,7 +12,6 @@ export default function About() {
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="panel flex flex-col p-6 lg:row-span-2">
             <div className="flex items-center gap-4">
-              <img src="/engin.jpg" alt={t("portrait")} width="456" height="456" loading="lazy" className="h-20 w-20 rounded-full object-cover ring-2 ring-signal/50 ring-offset-4 ring-offset-ink" />
               <div><p className="text-lg font-semibold">{p.name}, {p.degree}</p><p className="text-sm text-mist">{p.location}</p></div>
             </div>
             <blockquote className="mt-6 border-l-2 border-signal pl-4 text-lg font-medium leading-snug">{lang === "de" ? `„${L(quote)}“` : `“${L(quote)}”`}</blockquote>

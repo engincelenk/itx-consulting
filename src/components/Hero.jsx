@@ -29,10 +29,9 @@ export default function Hero({ guest }) {
             <span className="h-1.5 w-1.5 flex-none rounded-full bg-signal" />{guest}
           </motion.p>
         )}
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center lg:gap-12">
+        <div className="">
         <div>
         <motion.p {...rise(0)} className="flex items-center gap-3 text-lg font-medium tracking-tight sm:text-xl">
-          <img src="/engin.jpg" alt="" width="720" height="720" className="h-12 w-12 rounded-full object-cover ring-2 ring-signal/60 lg:hidden" />
           <span>{p.name}<span className="text-signal">, {p.degree}</span></span>
         </motion.p>
         <motion.h1 {...rise(1)} id="hero-title" className="mt-4 max-w-[16ch] text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-[5.2rem]">
@@ -58,13 +57,6 @@ export default function Hero({ guest }) {
           <a href={cv} download className="btn-ghost">{t("downloadCv")} <Download size={16} /></a>
         </motion.div>
         </div>
-        <motion.figure {...rise(2)} className="relative hidden lg:block">
-          <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-signal/20 blur-3xl" aria-hidden="true" />
-          <img src="/engin.jpg" alt={t("portrait")} width="720" height="720" className="aspect-square w-full rounded-[2rem] border border-white/10 object-cover shadow-2xl" />
-          <figcaption className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-ink/90 px-5 py-2 text-sm font-medium tracking-tight backdrop-blur">
-            {t("photoLabel")}
-          </figcaption>
-        </motion.figure>
         </div>
         <motion.div {...rise(5)} className="mt-16 md:mt-20">
           <p className="label">{t("workedAt")}</p>

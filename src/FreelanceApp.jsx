@@ -89,7 +89,6 @@ function Page() {
             <SectionHead no="02" kicker={T.aboutKicker} title={T.aboutTitle} />
             <div className="grid gap-8 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] lg:gap-12">
               <div className="flex items-center gap-4 lg:items-start">
-                <img src="/engin.jpg" alt={person.name} width="96" height="96" loading="lazy" className="h-20 w-20 flex-none rounded-2xl object-cover sm:h-24 sm:w-24" />
                 <p className="text-xl font-semibold tracking-tight">{person.name}, {person.degree}</p>
               </div>
               <p className="text-lg leading-relaxed text-snow/90">{T.aboutText}</p>
