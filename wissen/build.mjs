@@ -11,7 +11,7 @@ const editor = readFileSync("editor.js", "utf8");
 const order = [
   "index", "git-repos/index", "git-repos/buero", "git-repos/ki", "git-repos/security", "git-repos/ki-security",
   "git-repos/devops", "git-repos/video-animation",
-  "it-wissen/index", "it-wissen/ki-agenten", "it-wissen/git", "it-wissen/linux", "web-tools", "projekte", "meine-repos", "eingang",
+  "it-wissen/index", "it-wissen/ki-agenten", "it-wissen/ai-development-patterns", "it-wissen/git", "it-wissen/linux", "web-tools", "projekte", "meine-repos", "eingang",
 ];
 const idOf = p => p.replace(/\/index$/, "").replace(/\//g, "-");
 const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
