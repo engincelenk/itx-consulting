@@ -88,9 +88,8 @@ function Page() {
           <div className="wrap">
             <SectionHead no="02" kicker={T.aboutKicker} title={T.aboutTitle} />
             <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-              <div className="panel relative flex flex-col justify-between gap-8 overflow-hidden p-6 sm:p-8">
+              <div className="panel relative flex flex-col justify-center gap-8 overflow-hidden p-6 sm:p-8">
                 <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-signal/15 blur-3xl" />
-                <span aria-hidden="true" className="relative grid h-16 w-16 place-items-center rounded-2xl border border-signal/50 bg-signal/10 font-mono text-xl font-semibold text-signal">{person.initials}</span>
                 <div className="relative">
                   <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{person.name}</p>
                   <p className="mt-1 text-mist">{person.degree} · {L(person.location)}</p>
