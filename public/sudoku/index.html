@@ -217,6 +217,7 @@ canvas#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:n
     <div><b id="winMistakes">0</b>Fehler</div>
     <div><b id="winLevel">Leicht</b>Stufe</div>
   </div>
+  <p id="winBonus"></p>
   <button class="btn primary" id="againBtn">Noch eins</button>
   <div class="choose" id="chooseWrap" hidden></div>
 </dialog>
@@ -262,6 +263,9 @@ const WIN_LINES = [
 const STORE = "kuebra-sudoku-v1";
 const MAX_MISTAKES = 3;
 const POINTS = { leicht: 50, mittel: 80, schwer: 120 };
+/* Zeitbonus am Ende: bei HALF_TIME (Sekunden) gibt es den halben Höchstbonus, schneller mehr, langsamer weniger, nie 0 */
+const HALF_TIME = { leicht: 600, mittel: 1200, schwer: 1800 };
+const timeBonus = (level, seconds) => Math.round(POINTS[level] * 60 * HALF_TIME[level] / (HALF_TIME[level] + seconds));
 
 /* ---------- Generator ---------- */
 const ROW = i => (i / 9) | 0, COL = i => i % 9, BOX = i => ((ROW(i) / 3) | 0) * 3 + ((COL(i) / 3) | 0);
@@ -469,7 +473,6 @@ function hint() {
   for (const p of PEERS[i]) { const k = S.notes[p].indexOf(S.solution[i]); if (k >= 0) S.notes[p].splice(k, 1); }
   after();
 }
-/* Punkte: pro richtiger Zahl, Bonus für fertige Zeile/Spalte/Block, weniger je länger es dauert */
 /* Herz, sobald eine Zeile, Spalte oder ein Block komplett richtig ist */
 const unitsOf = i => [
   [...Array(9).keys()].map(c => ROW(i) * 9 + c),
@@ -581,15 +584,15 @@ function sticker(key) {
 }
 // Bilder vorab laden, damit der Sticker sofort da ist
 Object.values({ a: "img/erwischt.jpg", b: "img/vollgas.jpg", c: "img/lachen.jpg" }).forEach(src => { const i = new Image(); i.src = src; });
+/* Punkte: pro richtiger Zahl, Bonus für fertige Zeile/Spalte/Block; jedes nur einmal pro Spiel,
+   damit Löschen und Neusetzen nichts bringt. Die Zeit zählt am Ende über timeBonus(). */
 function award(i) {
-  const base = POINTS[S.level], speed = Math.max(0.5, 1 - S.seconds / 3600);
-  let pts = base * speed;
-  const ok = k => S.values[k] === S.solution[k];
-  const units = [[...Array(9).keys()].map(c => ROW(i) * 9 + c), [...Array(9).keys()].map(r => r * 9 + COL(i)),
-    [...Array(81).keys()].filter(k => BOX(k) === BOX(i))];
-  for (const u of units) if (u.every(ok)) pts += base * 2;
+  const base = POINTS[S.level], got = S.scored = S.scored || {};
+  const once = (key, pts) => { if (!got[key]) { got[key] = 1; S.score = (S.score || 0) + pts; } };
+  once("z" + i, base);
+  const keys = ["r" + ROW(i), "c" + COL(i), "b" + BOX(i)];
+  unitsOf(i).forEach((u, n) => { if (u.every(k => S.values[k] === S.solution[k])) once(keys[n], base * 2); });
   celebrate(i);
-  S.score = (S.score || 0) + Math.round(pts / 5) * 5;
 }
 function lose() {
   setPaused(false);
@@ -598,7 +601,7 @@ function lose() {
 }
 function restart() {
   S.values = S.puzzle.slice(); S.notes = Array.from({ length: 81 }, () => []);
-  S.mistakes = 0; S.hints = LEVELS[S.level].hints; S.seconds = 0; S.history = []; S.done = false; S.score = 0; S.second = false;
+  S.mistakes = 0; S.hints = LEVELS[S.level].hints; S.seconds = 0; S.history = []; S.done = false; S.score = 0; S.scored = {}; S.second = false;
   sel = -1; setPaused(false); save(); render(); startTimer();
 }
 function cands(i) { const used = new Set(PEERS[i].map(p => S.values[p])); let n = 0; for (let v = 1; v <= 9; v++) if (!used.has(v)) n++; return n; }
@@ -631,7 +634,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) save(
 function win() {
   S.done = true; clearInterval(tick);
   store.bestScore = store.bestScore || {};
-  S.score = (S.score || 0) + POINTS[S.level] * 10 * Math.max(0, MAX_MISTAKES - S.mistakes);
+  const bonus = timeBonus(S.level, S.seconds);
+  S.score = (S.score || 0) + POINTS[S.level] * 10 * Math.max(0, MAX_MISTAKES - S.mistakes) + bonus;
   const prev = store.bestScore[S.level], record = !prev || S.score > prev;
   if (record) store.bestScore[S.level] = S.score;
   store.solved = (store.solved || 0) + 1;
@@ -641,6 +645,7 @@ function win() {
   $("winTime").textContent = fmt(S.seconds);
   $("winMistakes").textContent = S.mistakes;
   $("winScore").textContent = S.score.toLocaleString("de-DE");
+  $("winBonus").textContent = `⚡ Davon ${bonus.toLocaleString("de-DE")} Punkte Zeitbonus`;
   $("winLevel").textContent = LEVELS[S.level].label;
   sel = -1; render();
   vibrate([40, 60, 40]);
