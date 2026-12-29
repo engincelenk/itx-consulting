@@ -14,13 +14,13 @@ main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 10px}h3{font-size:1rem;margin:16px 0 4px}
 p.lead{color:var(--muted);margin:0 0 16px;max-width:70ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.diagram{overflow-x:auto}
-svg{display:block;min-width:900px;width:100%;height:auto}
-.node rect{fill:var(--card);stroke-width:2}.node text{fill:var(--ink);font-size:13px}.node .sub{fill:var(--muted);font-size:11px}
+.diagram{overflow-x:auto;padding:10px 8px}
+svg{display:block;min-width:1080px;width:100%;height:auto}
+.node rect{fill:var(--card);stroke-width:2}.node text{fill:var(--ink);font-size:15px}.node .sub{fill:var(--muted);font-size:12.5px}
 .node{cursor:pointer}.node:focus{outline:none}.node:focus rect,.node.sel rect{stroke-width:4}
 .edge{fill:none;stroke:var(--muted);stroke-width:1.6}.edge.rpc{stroke:var(--accent);stroke-width:2.2}
-.elabel{fill:var(--muted);font-size:10px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
-.colhead{fill:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.elabel{fill:var(--muted);font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.colhead{fill:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid;margin-right:5px;vertical-align:-1px}
 dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}dt{color:var(--muted)}dd{margin:0}
@@ -82,7 +82,7 @@ function layout(reg){
   for(let i=0;i<5;i++)for(const e of reg.externalCalls){
     const d=(depth.get(e.from)??2)+1;if(infraIds.has(e.to)&&d>(depth.get(e.to)??0))depth.set(e.to,d)}
   for(const i of reg.infrastructure)nodes.push({id:i.id,col:depth.get(i.id)??3,kind:"infra",title:i.title,sub:"extern",ref:i});
-  const cols=Math.max(...nodes.map(n=>n.col))+1,W=176,H=54,GX=130,GY=26,top=34;
+  const cols=Math.max(...nodes.map(n=>n.col))+1,W=176,H=58,GX=130,GY=26,top=38;
   const byCol=[...Array(cols)].map((_,c)=>nodes.filter(n=>n.col===c));
   const maxRows=Math.max(...byCol.map(a=>a.length));
   byCol.forEach(a=>a.forEach((n,i)=>{n.x=16+n.col*(W+GX);n.w=W;n.h=H;
@@ -118,7 +118,7 @@ function draw(reg){
   for(const n of L.nodes){
     const g=s("g",{class:"node",tabindex:0,role:"button","aria-label":n.title+", "+n.sub,"data-id":n.id});
     g.append(s("rect",{x:n.x,y:n.y,width:n.w,height:n.h,rx:10,stroke:`var(${COLORS[n.kind]||"--muted"})`}));
-    g.append(s("text",{x:n.x+10,y:n.y+22},clip(n.title,24)));g.append(s("text",{x:n.x+10,y:n.y+40,class:"sub"},clip(n.sub,28)));
+    g.append(s("text",{x:n.x+10,y:n.y+25},clip(n.title,22)));g.append(s("text",{x:n.x+10,y:n.y+45,class:"sub"},clip(n.sub,26)));
     const pick=()=>select(n.id);g.addEventListener("click",pick);g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});
     svg.append(g)}}
 const clip=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
